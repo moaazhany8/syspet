@@ -1,0 +1,15 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck -x lib/*.sh collector/*.sh brain/*.sh guard/*.sh guard/checks/*.sh scripts/*.sh scripts/stress/*.sh tests/*.sh
+      - name: unit tests
+        run: bash tests/run.sh
+      - name: end-to-end (no Docker)
+        run: bash tests/e2e-local.sh
+      - name: compose file is valid
+        run: docker compose config -q

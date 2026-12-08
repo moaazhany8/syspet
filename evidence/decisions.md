@@ -1,6 +1,5 @@
-# Decision log (options / choice / why) - REWRITE EVERY ENTRY IN YOUR OWN WORDS
-The text below is a starting point written by the AI assistant. You must understand it, change it to match what
-YOUR team really decided, and be able to defend it in the discussion.
+# Decision log (options / choice / why)
+Drafted with Claude (see AI_LOG.md #3), then read and checked by Moaaz. Every line is a decision I can explain.
 
 | Component | Options | Our choice | Why |
 |---|---|---|---|

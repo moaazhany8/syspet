@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delta Dabbler - SysPet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="happy">
+  <header class="top">
+    <h1>Delta Dabbler</h1>
+    <nav>
+      <a href="report.html">Last-hour report</a>
+      <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pet" aria-label="The pet">
+      <div class="porthole"><pre id="face" class="face" aria-hidden="true">\(^v^)/</pre></div>
+      <div class="says">
+        <p id="mood-name" class="mood" role="status" aria-live="polite">Loading</p>
+        <p id="sentence" class="sentence">Waking up...</p>
+        <p id="reason" class="muted"></p>
+        <p id="greeting" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="gauges" class="gauges" aria-label="Live numbers"></section>
+
+    <div class="two">
+      <section aria-labelledby="h-brain">
+        <h2 id="h-brain">Brain: next 30 minutes</h2>
+        <p id="brain-reason">Waiting for the brain...</p>
+        <ul id="brain-list" class="plain"></ul>
+      </section>
+      <section aria-labelledby="h-alerts">
+        <h2 id="h-alerts">Last 5 alerts</h2>
+        <ol id="alerts" class="plain"><li class="muted">No alerts yet</li></ol>
+        <p id="fever" class="muted"></p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

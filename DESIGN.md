@@ -22,10 +22,7 @@ Anti-flicker: a new mood must win `DWELL` (2) samples in a row; scared is immedi
 Priority: scared > feverish > hungry > tired > worried > sleeping > happy (`config/moods.conf`).
 
 ## C. Personality
-Name: **Delta Dabbler** (DEFAULT-TO-TUNE; register yours with the TA). A small river bird that dabbles at the edge of
-the Nile and takes the machine's health personally. Way of talking: short, first person, a little dramatic.
-One habit: it shakes when scared and floats little "z"s when asleep. Faces are in `config/moods.conf` (each member
-must redraw at least one and write who drew which in README.md).
+Name: **Jathoum** (جاثوم). A night creature from Arab folklore with two horns (the "ψ" on both sides of its face) that sits on your chest while you sleep. It talks in short first-person sentences. One habit: when it is tired it gets a headache and complains ("my head is splitting"). Faces are in `config/moods.conf`.
 
 ## D. Extra metric
 **Zombie processes** (processes that finished but whose parent never collected them), counted from `/proc/PID/stat`.

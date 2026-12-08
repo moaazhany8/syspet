@@ -1,8 +1,7 @@
 # SysPet - your computer has feelings
 
 SysPet turns the health of your own machine into a small creature on a web page (Operating Systems, Project 12).
-The default creature is **Delta Dabbler** (DEFAULT-TO-TUNE: the team must design its own creature, redraw its faces
-and register the name with the TA, see "Before the discussion").
+The creature is **Jathoum** (جاثوم), a night creature from Arab folklore with two horns that sits on your chest. When it is tired it gets a headache.
 
 ```
 collector (senses)  -> data/history.csv, status.json, alerts.log   -> web page (face) + report

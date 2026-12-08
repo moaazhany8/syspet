@@ -9,14 +9,14 @@ brain               -> data/prediction.json (30 minutes ahead)     -> "worried"
 guard dog           -> data/guard-events.log                        -> "scared"
 ```
 
-## Team and owners (fill in; the brief wants 3-4 members, every member owns at least one part)
+## Team and owners (I work alone, approved by the TA, so I own all four parts)
 
 | Part | Owner | Branch | Drew these faces |
 |---|---|---|---|
-| The senses (collector) | TODO | senses | TODO |
-| The face and skeleton (web, compose, README) | TODO | face | TODO |
-| The brain (prediction) | TODO | brain | TODO |
-| The guard dog | TODO | guard-dog | TODO |
+| The senses (collector) | Moaaz | senses | all 7 faces: first draft suggested by Claude (see AI_LOG.md) |
+| The face and skeleton (web, compose, README) | Moaaz | face | (same) |
+| The brain (prediction) | Moaaz | brain | (same) |
+| The guard dog | Moaaz | guard-dog | (same) |
 
 ## Run it
 

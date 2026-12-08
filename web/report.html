@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last-hour report - SysPet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Last-hour report</h1>
+    <nav><a href="index.html">Back to the pet</a><button type="button" onclick="window.print()">Print</button></nav>
+  </header>
+  <main>
+    <p id="period" class="muted">Loading history...</p>
+    <section class="card" aria-labelledby="h1"><h2 id="h1">Summary per metric</h2><table id="summary"></table></section>
+    <section class="card" aria-labelledby="h2"><h2 id="h2">Minutes spent in each mood</h2><table id="moods"></table></section>
+    <section class="card" aria-labelledby="h3"><h2 id="h3">CPU and memory used (%)</h2><div id="chart-cpu"></div></section>
+    <section class="card" aria-labelledby="h4"><h2 id="h4">Disk free (%)</h2><div id="chart-disk"></div></section>
+  </main>
+  <script src="report.js"></script>
+</body>
+</html>

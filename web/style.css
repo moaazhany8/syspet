@@ -1,0 +1,79 @@
+/* SysPet face. Palette (named): silt = page, ink = text, water = cards, and ONE accent per mood. */
+:root {
+  --silt: #e4ebe2; --ink: #14302b; --water: #f6f9f5; --line: #b9c9bd; --muted: #4d6660;
+  --mood: #2e7d5b;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --sans: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body[data-mood="happy"]    { --mood: #2e7d5b; }
+body[data-mood="tired"]    { --mood: #9a6b00; }
+body[data-mood="hungry"]   { --mood: #b4501c; }
+body[data-mood="feverish"] { --mood: #b42323; }
+body[data-mood="scared"]   { --mood: #6a3fb5; }
+body[data-mood="worried"]  { --mood: #1f66a8; }
+body[data-mood="sleeping"] { --mood: #4a5a9a; }
+body[data-mood="offline"]  { --mood: #5b5b5b; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--silt); color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--mood); outline-offset: 2px; }
+.muted { color: var(--muted); margin: .2rem 0; }
+.plain { list-style: none; margin: 0; padding: 0; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 2px solid var(--line); }
+.top h1 { margin: 0; font-size: 1.3rem; letter-spacing: .02em; }
+.top nav { display: flex; gap: 1rem; align-items: center; }
+button { font: inherit; padding: .35rem .8rem; border: 2px solid var(--ink); background: var(--water); color: var(--ink); border-radius: 6px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--water); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+
+/* the pet: a porthole whose rim takes the colour of the current mood */
+.pet { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.porthole { width: 260px; height: 260px; border-radius: 50%; border: 10px solid var(--mood); background: var(--water);
+  display: grid; place-items: center; position: relative; transition: border-color .4s; }
+.face { margin: 0; font: 700 2.6rem/1 var(--mono); white-space: pre; position: relative; }
+.says { flex: 1; min-width: 240px; }
+.mood { margin: 0; font-size: 2.4rem; font-weight: 800; color: var(--mood); }
+.sentence { margin: .2rem 0 .6rem; font-size: 1.25rem; }
+
+.gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+.gauge { background: var(--water); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; }
+.gauge .row { display: flex; justify-content: space-between; align-items: baseline; }
+.gauge .val { font: 700 1.3rem var(--mono); }
+.bar { height: 8px; background: var(--silt); border-radius: 4px; margin-top: .4rem; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--mood); transition: width .5s; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+#alerts li, #brain-list li { padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+#alerts time { font-family: var(--mono); margin-right: .5rem; }
+
+/* one animation per mood; all of them stop for people who asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-mood="happy"] .face    { animation: bob 3s ease-in-out infinite; }
+  body[data-mood="tired"] .face    { animation: droop 4s ease-in-out infinite; }
+  body[data-mood="hungry"] .face   { animation: wiggle 1.4s ease-in-out infinite; }
+  body[data-mood="feverish"] .porthole { animation: glow 1.2s ease-in-out infinite; }
+  body[data-mood="scared"] .face   { animation: shake .25s linear infinite; }
+  body[data-mood="worried"] .face  { animation: sway 2s ease-in-out infinite; }
+  body[data-mood="sleeping"] .face { animation: bob 6s ease-in-out infinite; }
+  body[data-mood="sleeping"] .porthole::after { content: "z  z  Z"; position: absolute; top: 14%; right: 16%;
+    font: 700 1.2rem var(--mono); color: var(--mood); animation: floatz 3s ease-in infinite; }
+}
+@keyframes bob    { 50% { transform: translateY(-6px); } }
+@keyframes droop  { 50% { transform: translateY(5px) rotate(-3deg); } }
+@keyframes wiggle { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes glow   { 50% { box-shadow: 0 0 28px 6px var(--mood); } }
+@keyframes shake  { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes sway   { 50% { transform: translateX(6px); } }
+@keyframes floatz { from { opacity: 1; transform: translateY(14px); } to { opacity: 0; transform: translateY(-26px); } }
+
+/* report page */
+.card { background: var(--water); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: .35rem .6rem; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+svg.chart { width: 100%; height: auto; background: var(--water); }
+@media print { .top nav, button { display: none; } body { background: #fff; } .card { break-inside: avoid; } }

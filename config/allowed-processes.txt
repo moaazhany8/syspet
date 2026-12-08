@@ -1,0 +1,25 @@
+# Process names (the "comm" column of ps) that may use a lot of CPU without a guard event.
+# One name per line. Edit for your machine, then run: scripts/syspet.sh accept
+systemd
+dockerd
+containerd
+containerd-shim
+node
+python3
+yes
+stress
+stress-ng
+code
+vscode-server
+chrome
+firefox
+Xorg
+gnome-shell
+wslservice
+init
+ps
+mandb
+apt
+apt-extracttemp
+dpkg
+head

@@ -1,0 +1,8 @@
+data/
+evidence/
+study/
+docs/
+tests/
+.git
+.github
+*.md

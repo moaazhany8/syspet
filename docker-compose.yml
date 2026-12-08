@@ -1,0 +1,75 @@
+# SysPet: four services. Start: docker compose up --build   (or scripts/syspet.sh up)  ->  http://localhost:8080
+# Every shell service is hardened: non-root, read-only filesystem, no capabilities, no new privileges,
+# process/memory/CPU limits and a healthcheck. Why host mode for two of them: see evidence/decisions.md.
+name: syspet
+
+x-shell-service: &shell-service
+  build: .
+  image: syspet:local
+  init: true                                   # tiny init as PID 1: forwards SIGTERM, reaps zombies
+  restart: unless-stopped
+  user: "${SYSPET_UID:-1000}:${SYSPET_GID:-1000}"   # same uid as you, so ./data is writable
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  mem_limit: 128m
+  cpus: 0.5
+  environment:
+    DATA_DIR: /data
+    HOST_ETC: /host/etc
+
+services:
+  collector:                                   # SENSES
+    <<: *shell-service
+    command: ["bash", "/app/collector/collect.sh"]
+    pid: host                                  # see the host's processes (zombie count)
+    network_mode: host                         # see the host's network counters and listening ports
+    volumes: ["./config:/app/config:ro", "./data:/data"]
+    healthcheck:
+      test: ["CMD", "bash", "/app/scripts/healthcheck.sh", "/data/status.json", "30"]
+      interval: 15s
+
+  brain:                                       # BRAIN (needs nothing from the host, only the shared data)
+    <<: *shell-service
+    command: ["bash", "/app/brain/brain.sh"]
+    volumes: ["./config:/app/config:ro", "./data:/data"]
+    healthcheck:
+      test: ["CMD", "bash", "/app/scripts/healthcheck.sh", "/data/prediction.json", "120"]
+      interval: 30s
+
+  guard:                                       # GUARD DOG
+    <<: *shell-service
+    command: ["bash", "/app/guard/guard.sh"]
+    pid: host                                  # ps must see the host's processes
+    network_mode: host                         # ss must see the host's sockets
+    group_add: ["4"]                           # group adm: lets us read /var/log/auth.log on Ubuntu
+    volumes:
+      - ./config:/app/config:ro
+      - ./watch:/app/watch:ro
+      - ./data:/data
+      - /etc:/host/etc:ro
+      - /var/log:/var/log:ro
+    healthcheck:
+      test: ["CMD", "bash", "/app/scripts/healthcheck.sh", "/data/guard.alive", "60"]
+      interval: 30s
+
+  web:                                         # FACE
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 64m
+    volumes:
+      - ./web:/srv/web:ro
+      - ./data:/srv/data:ro
+      - ./config:/srv/config:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s

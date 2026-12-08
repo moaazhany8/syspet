@@ -12,10 +12,10 @@ epoch first makes time windows (last hour, last 30 minutes) a simple comparison.
 ## B. Thresholds (each has an ENTER and a lower LEAVE value, so the pet does not flap)
 | Mood | Enters when | Leaves when | Where it came from |
 |---|---|---|---|
-| tired | CPU >= 70 or load >= 3.0 or memory >= 85 | CPU <= 60 and load <= 2.0 and memory <= 75 | TODO: from our diary ("our CPU idles at __%") |
-| hungry | free disk <= 10 % | free disk > 15 % | TODO |
-| feverish | temperature >= 80 C or zombies >= 5 | temperature < 70 C and zombies <= 2 | TODO |
-| sleeping | CPU < 5 and load < 0.30 for 180 s | any activity | TODO |
+| tired | CPU >= 70 or load >= 3.0 or memory >= 85 | CPU <= 60 and load <= 2.0 and memory <= 75 | Our CPU idles at 3-11% and memory at about 8%, and under the CPU stress it reached 99.8% (stress diary), so tired starts at 70% CPU or 85% memory, far from normal use. 
+| hungry | free disk <= 10 % | free disk > 15 % | Our disk is 1007 GB and 99.5% free, and a 1 GB file changed it by only 0.1% (stress diary), so 10% free never triggers by mistake. |
+| feverish | temperature >= 80 C or zombies >= 5 | temperature < 70 C and zombies <= 2 | WSL has no temperature sensor, so we use zombie processes: our machine has 0 at idle, so 5 is clearly abnormal. |
+| sleeping | CPU < 5 and load < 0.30 for 180 s | any activity | At idle our CPU is about 2-5% (stress diary), so sleeping starts under 5%. |
 | scared | a guard event in the last 60 s | 60 s without events | design |
 | worried | brain forecast crosses a limit within 30 min | forecast back below | design |
 Anti-flicker: a new mood must win `DWELL` (2) samples in a row; scared is immediate.

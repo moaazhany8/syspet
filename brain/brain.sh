@@ -6,6 +6,7 @@
 #          brain.sh --backtest compare the three models on our history (see backtest.sh)
 # Owner:   brain
 set -u -o pipefail
+# shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 load_config
 # LOG_TAG is consumed by log() in lib/common.sh.

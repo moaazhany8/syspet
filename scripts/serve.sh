@@ -3,6 +3,7 @@
 #          exactly like what nginx serves (web files + data/ + config/moods.conf).
 # Usage:   scripts/serve.sh            then open http://localhost:8080/
 set -u
+# shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"; load_config
 PORT="${WEB_PORT:-8080}"
 SITE=$(mktemp -d); trap 'rm -rf "$SITE"' EXIT

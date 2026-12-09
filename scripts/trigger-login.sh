@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Demo trigger for the GUARD DOG: appends 6 SYNTHETIC "Failed password" lines to data/demo-auth.log,
 # which the guard reads like a real auth log. Nothing touches a real login. Use --clear to empty it.
+# shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"; load_config
 mkdir -p "$DATA_DIR"; f="$DATA_DIR/demo-auth.log"
 if [[ ${1:-} == --clear ]]; then : > "$f"; echo "cleared"; exit 0; fi

@@ -4,6 +4,7 @@
 #          history.csv lines and the mood changes. YOU still add the screenshot (see the file).
 # Usage:   MEMBER=yourname scripts/stress/cpu.sh      (the collector must be running)
 set -u
+# shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../../lib/common.sh"; load_config
 MEMBER="${MEMBER:-${USER:-member}}"
 OUT_DIR="$ROOT/evidence/stress-diary/$MEMBER"

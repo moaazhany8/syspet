@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Experiment 2 - disk. fallocate -l ${GB}G big.tmp, hold HOLD seconds (default 60), delete it.
 # A big disk barely changes with 1 GB: that is the point of the diary - choose YOUR hungry threshold from it.
+# shellcheck source=scripts/stress/_lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/_lib.sh"
 GB="${GB:-1}"; HOLD="${HOLD:-60}"; DIR="${STRESS_DIR:-$HOME}"; FILE="$DIR/syspet-big.tmp"
 cleanup() { rm -f "$FILE"; }

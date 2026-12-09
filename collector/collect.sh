@@ -7,6 +7,7 @@
 #          collect.sh --once     print one reading to the screen and exit (used by verify-metrics.sh)
 # Owner:   senses
 set -u -o pipefail
+# shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 load_config
 source "$ROOT/collector/metrics.sh"

@@ -53,11 +53,11 @@ function chart(el, rows, series) {   // series = [[key, colour, label], ...], y 
   svg.setAttribute('aria-label', series.map((s) => s[2]).join(' and ') + ' over the last hour');
   let g = '';
   for (const v of [0, 25, 50, 75, 100]) {
-    g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#b9c9bd"/>' +
-         '<text x="2" y="' + (y(v) + 4) + '" font-size="11" fill="#4d6660">' + v + '</text>';
+    g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#273152"/>' +
+         '<text x="2" y="' + (y(v) + 4) + '" font-size="11" fill="#93a1c2">' + v + '</text>';
   }
-  g += '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="#4d6660">' + new Date(t0 * 1000).toLocaleTimeString([], { hour12: false }) + '</text>' +
-       '<text x="' + (W - 60) + '" y="' + (H - 6) + '" font-size="11" fill="#4d6660">' + new Date(t1 * 1000).toLocaleTimeString([], { hour12: false }) + '</text>';
+  g += '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="#93a1c2">' + new Date(t0 * 1000).toLocaleTimeString([], { hour12: false }) + '</text>' +
+       '<text x="' + (W - 60) + '" y="' + (H - 6) + '" font-size="11" fill="#93a1c2">' + new Date(t1 * 1000).toLocaleTimeString([], { hour12: false }) + '</text>';
   series.forEach(([key, colour, label], i) => {
     const pts = rows.filter((r, n) => n % step === 0 && typeof r[key] === 'number').map((r) => x(r.timestamp).toFixed(1) + ',' + y(r[key]).toFixed(1));
     g += '<polyline fill="none" stroke="' + colour + '" stroke-width="2" points="' + pts.join(' ') + '"/>' +
@@ -81,7 +81,7 @@ async function main() {
     METRICS.map(([key, label]) => { const s = stats(rows, key); return s ? [label, s.min.toFixed(1), s.avg.toFixed(1), s.max.toFixed(1)] : [label, 'n/a', 'n/a', 'n/a']; }));
   const mm = moodMinutes(rows);
   table(document.getElementById('moods'), ['Mood', 'Minutes'], Object.entries(mm).sort((a, b) => b[1] - a[1]).map(([m, v]) => [m, v.toFixed(1)]));
-  chart(document.getElementById('chart-cpu'), rows, [['cpu_pct', '#b4501c', 'CPU %'], ['mem_pct', '#1f66a8', 'Memory used %']]);
-  chart(document.getElementById('chart-disk'), rows, [['disk_free_pct', '#2e7d5b', 'Disk free %']]);
+  chart(document.getElementById('chart-cpu'), rows, [['cpu_pct', '#ff9f5a', 'CPU %'], ['mem_pct', '#7cc0ff', 'Memory used %']]);
+  chart(document.getElementById('chart-disk'), rows, [['disk_free_pct', '#5eead4', 'Disk free %']]);
 }
 main();

@@ -1,38 +1,27 @@
-# \# Bug stories (3 per team, REAL ones, in our own words)
+# Bug stories - team drafts for the student to confirm and rewrite
 
-# 
+The brief asks for three real bugs explained in the team's own words. These drafts summarize the project notes and screenshots already in this folder. Confirm every detail against the original run and rewrite the explanations personally before submission. The existing screenshots show an older page title (“Delta Dabbler”); retake them with the final Jathoum page before counting them as final evidence.
 
-# \## Bug 1: The pet was Scared while the machine was idle
+## Bug 1: The pet became scared during normal CPU stress
 
-# \- Real error (screenshot: `evidence/screenshots/bug1.png`): the pet turned Scared with the message "Guard dog: procs: unknown process apt-extracttemp (pid 47946) keeps the CPU busy". Later the same message appeared for mandb, ps and head. The CPU was only about 12% at that time.
+- **Observed:** During the CPU experiment, the guard reported `apt-extracttemp`, `mandb`, `ps`, and `head` as unknown busy processes while CPU use was about 12%. Screenshot: `screenshots/bug1.png`.
+- **What we first thought:** The guard had found a suspicious process.
+- **Cause recorded in the project notes:** The check used `ps -eo pcpu`, whose lifetime average can look high for short-lived commands. Some commands were also part of the guard's own pipeline.
+- **Fix recorded in the project notes:** Add known short-lived system commands to `config/allowed-processes.txt`. The longer-term improvement is to measure CPU over two readings or exclude the guard's own pipeline.
+- **Student check:** Confirm the allowlist change and its effect on the original machine.
 
-# \- What we thought: that the guard dog had found a real suspicious process on the machine.
+## Bug 2: Switching between local and Docker caused false guard alerts
 
-# \- What it really was: the check uses `ps -eo pcpu`, and that column is the CPU time divided by the age of the process. A process that was just started (apt, mandb, and even the `ps` and `head` commands that the guard dog itself runs every 10 seconds) shows a very high number for its short life. The guard dog saw the same name 3 times in a row and raised an event.
+- **Observed:** `screenshots/bug2.png` shows a scared alert for the web port `8080` and a changed/removed watched-file path under `/host/etc/` after the Docker services started.
+- **What we first thought:** A new listener or watched file had appeared unexpectedly.
+- **Cause:** Local mode and Docker mode see different addresses for the same machine resources. The shared baseline could therefore compare entries such as `/etc/passwd` and `/host/etc/passwd`, or a Docker-only listener, as if they were unexpected changes.
+- **Fix made in this handoff:** Local mode now uses `data/guard/local`; Docker guard uses `/data/guard/docker`. Accept each baseline in the mode where it will be used: `scripts/syspet.sh accept local` or `scripts/syspet.sh accept`.
+- **Student check:** Reproduce this on the project machine and capture a new screenshot with the Jathoum page.
 
-# \- The fix: we added `ps`, `mandb`, `apt`, `apt-extracttemp`, `dpkg` and later `head` to `config/allowed-processes.txt`. After that the pet stopped getting scared during the CPU stress test and became Tired at 01:32:58 as expected. (A better fix for later: ignore the guard dog's own pipeline, or measure CPU between two readings instead of using the lifetime average.)
+## Bug 3: Old local loops kept running and produced duplicate or stale state
 
-# 
-
-# \## Bug 2: <title>
-
-# \- Real error:
-
-# \- What we thought:
-
-# \- What it really was:
-
-# \- The fix:
-
-# 
-
-# \## Bug 3: <title>
-
-# \- Real error:
-
-# \- What we thought:
-
-# \- What it really was:
-
-# \- The fix:
-
+- **Observed:** The project notes describe old collector, brain, or guard loops surviving a local run. `screenshots/bug3.png` and `screenshots/bug3-fixed.png` show the troubleshooting session, including stopping leftover processes.
+- **What we first thought:** The current Docker services were producing repeated or contradictory readings.
+- **Cause:** A previous local launch had left background services alive, so another launch could run alongside them and write to the same data files.
+- **Fix made in this handoff:** `scripts/syspet.sh local` records the three service PIDs and stops still-matching tracked processes before starting a new local set. `scripts/syspet.sh stop-local` stops a tracked set explicitly. PID checks also verify the command before signalling it.
+- **Student check:** Test normal Ctrl-C shutdown and the `stop-local` recovery path. Retake before/after screenshots using the final page title.

@@ -1,5 +1,5 @@
 # Decision log (options / choice / why)
-Drafted with Claude (see AI_LOG.md #3), then read and checked by Moaaz. Every line is a decision I can explain.
+Drafted with AI (see `AI_LOG.md`). Treat this as a review draft: the student must confirm the choices and rewrite the reasons in their own words before submission.
 
 | Component | Options | Our choice | Why |
 |---|---|---|---|

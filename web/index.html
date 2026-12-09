@@ -3,44 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Jathoum is the SysPet creature: live CPU, memory, disk, load, temperature, zombies, ports and network, with alerts, a 30-minute forecast and a last-hour report.">
   <title>Jathoum - SysPet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='22' fill='%23cdd6f8'/%3E%3Cpath d='M20 20 L14 6 L26 14 Z' fill='%23f4bf5f'/%3E%3Cpath d='M44 20 L50 6 L38 14 Z' fill='%23f4bf5f'/%3E%3Ccircle cx='25' cy='32' r='3' fill='%23242a4d'/%3E%3Ccircle cx='39' cy='32' r='3' fill='%23242a4d'/%3E%3Cpath d='M27 40 q5 5 10 0' stroke='%23242a4d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-mood="happy">
+  <div class="sky" aria-hidden="true"></div>
+
   <header class="top">
-    <h1>Jathoum</h1>
+    <a class="brand" href="index.html" aria-label="Jathoum home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">
+        <strong>Jathoum</strong>
+        <small>SysPet &middot; your computer has feelings</small>
+      </span>
+    </a>
     <nav>
-      <a href="report.html">Last-hour report</a>
+      <a class="nav-link" href="report.html">Last-hour report</a>
       <button id="sound" type="button" aria-pressed="false">Sound off</button>
     </nav>
   </header>
 
   <main>
-    <section class="pet" aria-label="The pet">
-      <div class="porthole"><pre id="face" class="face" aria-hidden="true">\(^v^)/</pre></div>
-      <div class="says">
-        <p id="mood-name" class="mood" role="status" aria-live="polite">Loading</p>
-        <p id="sentence" class="sentence">Waking up...</p>
-        <p id="reason" class="muted"></p>
-        <p id="greeting" class="muted"></p>
+    <section class="hero" aria-labelledby="mood-name">
+      <div class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <svg class="creature" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2f5ff"/>
+              <stop offset="0.55" stop-color="#d7def8"/>
+              <stop offset="1" stop-color="#b8c3ec"/>
+            </linearGradient>
+            <linearGradient id="hornGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#e9ac47"/>
+              <stop offset="0.55" stop-color="#f8d487"/>
+              <stop offset="1" stop-color="#fff0c4"/>
+            </linearGradient>
+            <radialGradient id="bellyGrad" cx="0.5" cy="0.4" r="0.7">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.15"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse class="shadow" cx="180" cy="337" rx="98" ry="12"/>
+          <circle class="aura" cx="180" cy="208" r="148"/>
+
+          <g class="sparkles">
+            <path d="M66 118 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+            <path d="M301 150 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+            <path d="M86 300 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z"/>
+            <path d="M287 288 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z"/>
+          </g>
+
+          <g class="creature-body">
+            <g class="horns">
+              <path class="horn" d="M122 148 C 108 112 92 82 84 54 C 106 66 124 94 138 126 Z"/>
+              <path class="horn" d="M238 148 C 252 112 268 82 276 54 C 254 66 236 94 222 126 Z"/>
+              <path class="horn-line" d="M112 128 C 104 104 96 84 91 68"/>
+              <path class="horn-line" d="M248 128 C 256 104 264 84 269 68"/>
+            </g>
+
+            <path class="tail" d="M292 262 C 322 260 330 284 316 300 C 308 309 294 308 292 298"/>
+
+            <path class="body" d="M180 112 C 206 112 226 120 246 134 C 268 150 292 168 300 200 C 308 232 300 272 278 298 C 258 322 222 334 180 334 C 138 334 102 322 82 298 C 60 272 52 232 60 200 C 68 168 92 150 114 134 C 134 120 154 112 180 112 Z"/>
+            <ellipse class="belly" cx="180" cy="254" rx="84" ry="56"/>
+            <ellipse class="arm" cx="74" cy="244" rx="21" ry="33" transform="rotate(16 74 244)"/>
+            <ellipse class="arm" cx="286" cy="244" rx="21" ry="33" transform="rotate(-16 286 244)"/>
+            <ellipse class="foot" cx="136" cy="322" rx="35" ry="17"/>
+            <ellipse class="foot" cx="224" cy="322" rx="35" ry="17"/>
+
+            <g class="face face-happy">
+              <path class="stroke" d="M128 204 q15 -18 30 0"/>
+              <path class="stroke" d="M202 204 q15 -18 30 0"/>
+              <path class="stroke mouth" d="M158 238 q22 26 44 0"/>
+              <ellipse class="blush" cx="116" cy="236" rx="14" ry="8"/>
+              <ellipse class="blush" cx="244" cy="236" rx="14" ry="8"/>
+            </g>
+
+            <g class="face face-tired">
+              <path class="stroke" d="M128 206 q15 11 30 0"/>
+              <path class="stroke" d="M202 206 q15 11 30 0"/>
+              <path class="stroke" d="M132 192 q13 -6 24 -1"/>
+              <path class="stroke" d="M204 191 q13 -5 24 1"/>
+              <path class="stroke mouth" d="M164 246 q16 10 32 0"/>
+              <path class="sweat" d="M264 178 q11 15 0 22 q-11 -7 0 -22"/>
+            </g>
+
+            <g class="face face-hungry">
+              <circle class="eye-white" cx="143" cy="206" r="15"/>
+              <circle class="eye-white" cx="217" cy="206" r="15"/>
+              <circle class="pupil" cx="143" cy="208" r="7"/>
+              <circle class="pupil" cx="217" cy="208" r="7"/>
+              <path class="stroke mouth" d="M156 242 q10 -10 20 0 t20 0"/>
+              <path class="drool" d="M214 252 q7 13 0 18 q-7 -5 0 -18"/>
+              <ellipse class="blush" cx="114" cy="238" rx="12" ry="7"/>
+              <ellipse class="blush" cx="246" cy="238" rx="12" ry="7"/>
+            </g>
+
+            <g class="face face-feverish">
+              <path class="stroke" d="M128 192 l22 16 M150 192 l-22 16"/>
+              <path class="stroke" d="M210 192 l22 16 M232 192 l-22 16"/>
+              <path class="stroke mouth" d="M158 244 q11 -9 22 0 q11 9 22 0"/>
+              <ellipse class="blush hot" cx="112" cy="234" rx="14" ry="8"/>
+              <ellipse class="blush hot" cx="248" cy="234" rx="14" ry="8"/>
+              <g class="steam">
+                <path d="M122 136 q-10 -18 3 -34"/>
+                <path d="M180 128 q-8 -16 2 -30"/>
+                <path d="M238 136 q10 -18 -3 -34"/>
+              </g>
+            </g>
+
+            <g class="face face-scared">
+              <circle class="eye-white" cx="143" cy="204" r="19"/>
+              <circle class="eye-white" cx="217" cy="204" r="19"/>
+              <circle class="pupil small" cx="143" cy="206" r="6"/>
+              <circle class="pupil small" cx="217" cy="206" r="6"/>
+              <ellipse class="mouth-open" cx="180" cy="250" rx="14" ry="18"/>
+              <path class="sweat" d="M104 176 q11 15 0 22 q-11 -7 0 -22"/>
+              <path class="sweat" d="M256 176 q11 15 0 22 q-11 -7 0 -22"/>
+            </g>
+
+            <g class="face face-worried">
+              <circle class="eye-white" cx="143" cy="206" r="14"/>
+              <circle class="eye-white" cx="217" cy="206" r="14"/>
+              <circle class="pupil tiny" cx="149" cy="208" r="6"/>
+              <circle class="pupil tiny" cx="223" cy="208" r="6"/>
+              <path class="stroke brow" d="M128 184 q16 -8 30 -2"/>
+              <path class="stroke brow" d="M202 182 q16 -6 30 2"/>
+              <path class="stroke mouth" d="M164 252 q16 -12 32 0"/>
+              <text class="question" x="256" y="164">?</text>
+            </g>
+
+            <g class="face face-sleeping">
+              <path class="stroke" d="M128 208 q15 12 30 0"/>
+              <path class="stroke" d="M202 208 q15 12 30 0"/>
+              <ellipse class="mouth-small" cx="180" cy="248" rx="8" ry="6"/>
+              <g class="zzz">
+                <text x="246" y="154">z</text>
+                <text x="260" y="136">Z</text>
+              </g>
+            </g>
+
+            <g class="face face-offline">
+              <path class="stroke" d="M130 196 l26 20 M156 196 l-26 20"/>
+              <path class="stroke" d="M204 196 l26 20 M230 196 l-26 20"/>
+              <path class="stroke mouth" d="M158 248 h44"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="live">
+          <span id="dot" class="dot" aria-hidden="true"></span>
+          <span id="live-label">Connecting&hellip;</span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span>sample <span id="updated">&ndash;</span></span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Mood</p>
+        <h2 id="mood-name" class="mood" role="status" aria-live="polite">Loading</h2>
+        <p id="sentence" class="sentence">Waking up&hellip;</p>
+        <p id="reason" class="reason"></p>
+        <p id="greeting" class="greeting"></p>
+        <div class="face-tag">
+          <pre id="face" aria-hidden="true">\(^v^)/</pre>
+          <span>ASCII face</span>
+        </div>
       </div>
     </section>
 
     <section id="gauges" class="gauges" aria-label="Live numbers"></section>
 
-    <div class="two">
-      <section aria-labelledby="h-brain">
-        <h2 id="h-brain">Brain: next 30 minutes</h2>
-        <p id="brain-reason">Waiting for the brain...</p>
-        <ul id="brain-list" class="plain"></ul>
+    <div class="grid">
+      <section class="card" aria-labelledby="h-brain">
+        <div class="card-head">
+          <h2 id="h-brain">Brain &middot; next 30 minutes</h2>
+          <span class="chip">forecast</span>
+        </div>
+        <p id="brain-reason" class="lead">Waiting for the brain&hellip;</p>
+        <ul id="brain-list" class="rows"></ul>
       </section>
-      <section aria-labelledby="h-alerts">
-        <h2 id="h-alerts">Last 5 alerts</h2>
-        <ol id="alerts" class="plain"><li class="muted">No alerts yet</li></ol>
-        <p id="fever" class="muted"></p>
+
+      <section class="card" aria-labelledby="h-alerts">
+        <div class="card-head">
+          <h2 id="h-alerts">Last 5 alerts</h2>
+          <span class="chip" id="alert-count">0</span>
+        </div>
+        <ol id="alerts" class="alerts"><li class="muted">No alerts yet</li></ol>
+        <p id="fever" class="muted small"></p>
       </section>
     </div>
+
+    <section class="card faces-card" aria-labelledby="h-faces">
+      <div class="card-head">
+        <h2 id="h-faces">The seven faces</h2>
+        <span class="chip">config/moods.conf</span>
+      </div>
+      <p class="muted small">Each mood has its own ASCII face and sentence. The highlighted one is Jathoum right now.</p>
+      <div id="faces" class="faces"></div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <span>Jathoum watches CPU, memory, disk, load, temperature, zombies, ports and network.</span>
+    <span>Open source &middot; plain HTML, CSS and JavaScript.</span>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>

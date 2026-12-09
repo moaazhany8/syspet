@@ -11,7 +11,12 @@ export LC_ALL=C                      # same sort order for sort and comm
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 load_config
 source "$ROOT/guard/emit.sh"
-for c in ports files logins procs; do source "$ROOT/guard/checks/$c.sh"; done
+source "$ROOT/guard/checks/ports.sh"
+source "$ROOT/guard/checks/files.sh"
+source "$ROOT/guard/checks/logins.sh"
+source "$ROOT/guard/checks/procs.sh"
+# LOG_TAG is consumed by log() in lib/common.sh.
+# shellcheck disable=SC2034
 LOG_TAG=guard
 run_checks() { check_ports; check_files; check_logins; check_procs; }
 

@@ -8,6 +8,8 @@
 set -u -o pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 load_config
+# LOG_TAG is consumed by log() in lib/common.sh.
+# shellcheck disable=SC2034
 LOG_TAG=brain
 
 # run_brain MODE: feed header + newest rows to the awk program with the knobs from syspet.conf

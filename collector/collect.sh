@@ -11,6 +11,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 load_config
 source "$ROOT/collector/metrics.sh"
 source "$ROOT/collector/mood.sh"
+# LOG_TAG is consumed by log() in lib/common.sh.
+# shellcheck disable=SC2034
 LOG_TAG=collector
 HEADER='timestamp,cpu_pct,mem_pct,disk_free_pct,load1,temp_c,zombies,listen_ports,rx_kbps,tx_kbps,mood'
 

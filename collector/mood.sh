@@ -8,7 +8,7 @@
 #   (2) a new mood must win DWELL samples in a row before it is shown (scared is shown at once).
 # Owner:   senses
 
-declare -A M_FACE M_SENT M_PRIO   # filled from config/moods.conf
+declare -A M_SENT M_PRIO          # filled from config/moods.conf
 declare -A ACTIVE WHY             # per mood: is its condition on now? and why
 
 # Float comparisons through awk. "NA" (no sensor) never matches.
@@ -24,9 +24,11 @@ mood_init() {
 
 load_moods() {
   local name face sent prio
+  # face is part of the file format; the mood resolver only needs the sentence and priority here.
+  # shellcheck disable=SC2034
   while IFS='|' read -r name face sent prio; do
     [[ -z $name || $name == \#* ]] && continue
-    M_FACE[$name]=$face; M_SENT[$name]=$sent; M_PRIO[$name]=$prio
+    M_SENT[$name]=$sent; M_PRIO[$name]=$prio
   done < "$ROOT/config/moods.conf"
 }
 
@@ -83,5 +85,7 @@ mood_step() {
   fi
   MOOD=$SHOWN
   REASON=${WHY[$MOOD]:-${M_SENT[$MOOD]:-ok}}
+  # REASON is read by the collector after this sourced function returns.
+  # shellcheck disable=SC2034
   [[ $MOOD == happy ]] && REASON="Everything is below the warning levels"
 }

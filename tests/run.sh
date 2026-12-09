@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Purpose: unit tests for every part, plain bash, no Docker. Run: tests/run.sh   (about 30 seconds)
 # Data: only SYNTHETIC fixtures (tests/fixtures) and files generated here. Nothing here is evidence.
+# Global mutations inside these subshells are deliberate test isolation.
+# shellcheck disable=SC2030,SC2031
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; export ROOT
 FX="$ROOT/tests/fixtures"
@@ -17,12 +19,15 @@ section() { echo; echo "== $1"; }
 # ---------------------------------------------------------------- shared library
 section "lib/common.sh"
 source "$ROOT/lib/common.sh"
+# These single-quoted parameter expressions are written literally for load_config to evaluate.
+# shellcheck disable=SC2016
 printf 'ALPHA="${ALPHA:-1}"\nBETA="${BETA:-2}"\n' > "$TMP/c.conf"
+# shellcheck disable=SC2016
 ( SYSPET_CONF="$TMP/c.conf"; load_config; a=$ALPHA; printf 'ALPHA="${ALPHA:-9}"\nBETA="${BETA:-2}"\n' > "$TMP/c.conf"; load_config
   t "live edit of the config is picked up on the next load" "1->9" "$a->$ALPHA" )
 ( export BETA=7; SYSPET_CONF="$TMP/c.conf"; load_config; t "an environment variable beats the config file" "7" "$BETA" )
 printf 'x\n' | atomic_write "$TMP/a.txt"; t "atomic_write writes the content" "x" "$(cat "$TMP/a.txt")"
-t "atomic_write leaves no temp file" "0" "$(ls "$TMP" | grep -c 'a.txt.tmp')"
+t "atomic_write leaves no temp file" "0" "$(compgen -G "$TMP/a.txt.tmp*" | wc -l | tr -d ' ')"
 { echo header; seq 1 100; } > "$TMP/r.csv"; rotate_file "$TMP/r.csv" 40 1
 t "rotate_file keeps the header" "header" "$(head -n 1 "$TMP/r.csv")"
 t "rotate_file keeps the newest rows" "100" "$(tail -n 1 "$TMP/r.csv")"
@@ -120,8 +125,12 @@ section "guard/ (ports, files, logins, processes)"
 export LC_ALL=C
 guard() {   # guard "check_xxx; check_yyy"  -> runs those checks in a fresh shell (a fresh guard process)
   ( source "$ROOT/lib/common.sh"; load_config; source "$ROOT/guard/emit.sh"
-    for c in ports files logins procs; do source "$ROOT/guard/checks/$c.sh"; done
-    LOG_TAG=test; log() { :; }; mkdir -p "$BASELINE_DIR"; eval "$1" )
+    source "$ROOT/guard/checks/ports.sh"; source "$ROOT/guard/checks/files.sh"
+    source "$ROOT/guard/checks/logins.sh"; source "$ROOT/guard/checks/procs.sh"
+    # Checks call log indirectly; keep the unit test output focused on assertions.
+    # shellcheck disable=SC2317
+    log() { :; }
+    mkdir -p "$BASELINE_DIR"; eval "$1" )
 }
 events() { [[ -f $GUARD_EVENTS_FILE ]] && wc -l < "$GUARD_EVENTS_FILE" | tr -d ' ' || echo 0; }
 export BASELINE_DIR="$TMP/g/base" GUARD_EVENTS_FILE="$TMP/g/events.log" GUARD_REPEAT=300; mkdir -p "$TMP/g"

@@ -19,6 +19,7 @@ x-shell-service: &shell-service
   environment:
     DATA_DIR: /data
     HOST_ETC: /host/etc
+    BASELINE_DIR: /data/guard/docker
 
 services:
   collector:                                   # SENSES

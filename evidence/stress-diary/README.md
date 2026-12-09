@@ -17,3 +17,5 @@ and your own sentences are yours.
    Example from the brief: "our CPU idles at 8%, so tired starts at 70%".
 
 Nothing in this folder may be invented or copied from another machine.
+
+Before hand-in, retake screenshots with the final Jathoum page visible. Existing project screenshots elsewhere in `evidence/screenshots/` show an older page title and must not be presented as current SysPet screenshots. The course brief requires these three experiments for every required member; the current diary folder contains Moaaz's entries only.

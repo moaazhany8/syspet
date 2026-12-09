@@ -15,7 +15,11 @@ check() {   # check NAME OURS THEIRS TOLERANCE TOOL
   printf '%-14s ours=%-7s %-5s=%-7s tolerance=%-4s %s\n' "$1" "$2" "$5" "$3" "$4" "$ok"
   [[ $ok == PASS ]] || fail=1
 }
+# The collector output is intentionally eval'd above to import its named values.
+# shellcheck disable=SC2154
 check cpu_pct       "$ours_cpu_pct"       "$top_cpu"  15  top
+# shellcheck disable=SC2154
 check mem_pct       "$ours_mem_pct"       "$free_mem" 2   free
+# shellcheck disable=SC2154
 check disk_free_pct "$ours_disk_free_pct" "$df_free"  2.5 df
 exit $fail

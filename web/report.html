@@ -3,16 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="The last hour of SysPet history: summary per metric, minutes spent in each mood, and CPU, memory and disk charts.">
   <title>Last-hour report - SysPet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='22' fill='%23cdd6f8'/%3E%3Cpath d='M20 20 L14 6 L26 14 Z' fill='%23f4bf5f'/%3E%3Cpath d='M44 20 L50 6 L38 14 Z' fill='%23f4bf5f'/%3E%3Ccircle cx='25' cy='32' r='3' fill='%23242a4d'/%3E%3Ccircle cx='39' cy='32' r='3' fill='%23242a4d'/%3E%3Cpath d='M27 40 q5 5 10 0' stroke='%23242a4d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-mood="happy">
+  <div class="sky" aria-hidden="true"></div>
   <header class="top">
-    <h1>Last-hour report</h1>
-    <nav><a href="index.html">Back to the pet</a><button type="button" onclick="window.print()">Print</button></nav>
+    <a class="brand" href="index.html" aria-label="Jathoum home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">
+        <strong>Jathoum</strong>
+        <small>SysPet &middot; last-hour report</small>
+      </span>
+    </a>
+    <nav>
+      <a class="nav-link" href="index.html">Back to the pet</a>
+      <button type="button" onclick="window.print()">Print</button>
+    </nav>
   </header>
   <main>
-    <p id="period" class="muted">Loading history...</p>
+    <h1 class="page-title">Last-hour report</h1>
+    <p id="period" class="muted">Loading history&hellip;</p>
     <section class="card" aria-labelledby="h1"><h2 id="h1">Summary per metric</h2><table id="summary"></table></section>
     <section class="card" aria-labelledby="h2"><h2 id="h2">Minutes spent in each mood</h2><table id="moods"></table></section>
     <section class="card" aria-labelledby="h3"><h2 id="h3">CPU and memory used (%)</h2><div id="chart-cpu"></div></section>

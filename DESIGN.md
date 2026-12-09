@@ -1,34 +1,40 @@
-# DESIGN.md - our five design choices (A-E)
+# SysPet design choices
 
-Values below are defaults written by the AI assistant (DEFAULT-TO-TUNE). Replace them with what YOUR stress diary
-shows and keep Git history of the changes.
+These choices reflect the code and the measurements currently recorded for Moaaz's machine. Review them against the stress diaries and make sure the student can explain each decision in their own words.
 
 ## A. Log format
-`data/history.csv`, comma separated, header line, one row per `INTERVAL` seconds (default 5), epoch time first:
-`timestamp,cpu_pct,mem_pct,disk_free_pct,load1,temp_c,zombies,listen_ports,rx_kbps,tx_kbps,mood`
-`NA` means "this machine has no such value" (no sensor, no ss). Why: awk and JavaScript split it with one call;
-epoch first makes time windows (last hour, last 30 minutes) a simple comparison.
 
-## B. Thresholds (each has an ENTER and a lower LEAVE value, so the pet does not flap)
-| Mood | Enters when | Leaves when | Where it came from |
+`data/history.csv` is comma-separated with a header and one row every `INTERVAL` seconds (default 5). Epoch time is first:
+
+```text
+timestamp,cpu_pct,mem_pct,disk_free_pct,load1,temp_c,zombies,listen_ports,rx_kbps,tx_kbps,mood
+```
+
+`NA` means the machine has no reading, such as no temperature sensor. Awk and JavaScript can split a row on commas; epoch-first timestamps make time windows straightforward.
+
+## B. Thresholds
+
+Each mood has an enter and leave threshold to reduce flicker.
+
+| Mood | Enters when | Leaves when | Evidence / reason |
 |---|---|---|---|
-| tired | CPU >= 70 or load >= 3.0 or memory >= 85 | CPU <= 60 and load <= 2.0 and memory <= 75 | Our CPU idles at 3-11% and memory at about 8%, and under the CPU stress it reached 99.8% (stress diary), so tired starts at 70% CPU or 85% memory, far from normal use. 
-| hungry | free disk <= 10 % | free disk > 15 % | Our disk is 1007 GB and 99.5% free, and a 1 GB file changed it by only 0.1% (stress diary), so 10% free never triggers by mistake. |
-| feverish | temperature >= 80 C or zombies >= 5 | temperature < 70 C and zombies <= 2 | WSL has no temperature sensor, so we use zombie processes: our machine has 0 at idle, so 5 is clearly abnormal. |
-| sleeping | CPU < 5 and load < 0.30 for 180 s | any activity | At idle our CPU is about 2-5% (stress diary), so sleeping starts under 5%. |
-| scared | a guard event in the last 60 s | 60 s without events | design |
-| worried | brain forecast crosses a limit within 30 min | forecast back below | design |
-Anti-flicker: a new mood must win `DWELL` (2) samples in a row; scared is immediate.
-Priority: scared > feverish > hungry > tired > worried > sleeping > happy (`config/moods.conf`).
+| tired | CPU >= 70%, load >= 3.0, or memory >= 85% | CPU <= 60%, load <= 2.0, and memory <= 75% | Moaaz recorded idle CPU around 3-11%, memory around 8%, CPU stress near 99.8%, and memory stress at 86.7%. |
+| hungry | free disk <= 10% | free disk > 15% | A 1 GB test file changed the recorded 1007 GB disk from 99.5% to 99.4% free. |
+| feverish | temperature >= 80 C or zombies >= 5 | temperature < 70 C and zombies <= 2 | The recorded WSL machine has no temperature sensor; the zombie count is the extra demo metric. |
+| sleeping | CPU < 5% and load < 0.30 for 180 seconds | any activity | This is the current implementation setting. Compare it with the actual idle measurements before final submission. |
+| scared | a guard event in the last 60 seconds | 60 seconds without events | A security event takes priority and is immediate. |
+| worried | the brain forecasts a limit crossing within 30 minutes | forecast returns below the limit | Uses the forecast and its reported reason. |
+
+A new mood must win two samples (`DWELL=2`); scared is immediate. Priority: scared > feverish > hungry > tired > worried > sleeping > happy.
 
 ## C. Personality
-Name: **Jathoum** (جاثوم). A night creature from Arab folklore with two horns (the "ψ" on both sides of its face) that sits on your chest while you sleep. It talks in short first-person sentences. One habit: when it is tired it gets a headache and complains ("my head is splitting"). Faces are in `config/moods.conf`.
+
+Jathoum is a night creature from Arab folklore with two horns that sits on your chest while you sleep. It speaks in short first-person sentences. When tired, it gets a headache and says its head is splitting. The working faces in `config/moods.conf` are ASCII; at least one face still needs the student's own drawing and an author entry in `README.md`. The live page shows the current ASCII face plus an illustrated SVG Jathoum: pale periwinkle body, golden horns, one face and one accent colour per mood, and a small gallery of all seven faces.
 
 ## D. Extra metric
-**Zombie processes** (processes that finished but whose parent never collected them), counted from `/proc/PID/stat`.
-Mood: feverish when >= 5 (leaves at <= 2). Why: WSL and VMs have no thermal sensor, and zombies can be created safely
-and on purpose for the live demo (`scripts/syspet.sh trigger zombie`).
+
+Zombie processes, counted from `/proc/PID/stat`, are the extra metric used when a virtual machine has no thermal sensor. The pet becomes feverish at five zombies and returns below three.
 
 ## E. Report style
-`web/report.html`: last hour measured from the newest sample, a min/avg/max table per metric, minutes spent in each
-mood, an SVG line chart for CPU and memory and one for free disk, print-friendly CSS.
+
+`web/report.html` summarizes the most recent hour: min/average/max per metric, minutes per mood, a CPU/memory SVG chart, a disk SVG chart, and print-friendly styling.

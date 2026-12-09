@@ -59,6 +59,6 @@ t "alert: happy -> worried" "1" "$(grep -c '|happy|worried|' "$DATA_DIR/alerts.l
 if command -v python3 > /dev/null; then
   t "status.json is valid JSON" "ok" "$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["temp_c"] is None; print("ok")' "$DATA_DIR/status.json")"
 fi
-t "no temp file left behind" "0" "$(ls "$DATA_DIR" | grep -c 'tmp')"
+t "no temp file left behind" "0" "$(find "$DATA_DIR" -maxdepth 1 -name '*tmp*' -print | wc -l | tr -d ' ')"
 rm -rf "$TMP"
 echo; echo "$PASS passed, $FAIL failed"; (( FAIL == 0 ))

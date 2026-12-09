@@ -2,6 +2,7 @@
 # Purpose: prove the collector is correct by comparing its numbers with top, free and df.
 # Tolerances: CPU +-15 points (two different 1-2 second samples), memory +-2, disk +-2.5 (df rounds).
 set -u
+# shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"; load_config
 export LC_ALL=C
 echo "Reading our collector (2 s) ..."

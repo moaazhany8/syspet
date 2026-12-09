@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Experiment 3 - memory. Allocates (and touches) enough RAM to reach TARGET_PCT used (default MEM_TIRED+3),
 # holds HOLD seconds (default 60), then frees it. Refuses if less than 5% of RAM would stay available.
+# shellcheck source=scripts/stress/_lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/_lib.sh"
 TARGET="${TARGET_PCT:-$((MEM_TIRED + 3))}"; HOLD="${HOLD:-60}"
 read -r total avail < <(awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{print t, a}' "$HOST_PROC/meminfo")

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Experiment 1 - CPU. Starts one `yes > /dev/null` per core (a single one barely moves a multi-core CPU),
 # runs DURATION seconds (default 120), then kills them. Cleanup also happens on Ctrl-C.
+# shellcheck source=scripts/stress/_lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/_lib.sh"
 DURATION="${DURATION:-120}"; WORKERS="${WORKERS:-$(nproc)}"; pids=()
 cleanup() { for p in "${pids[@]:-}"; do [[ -n $p ]] && kill "$p" 2> /dev/null && wait "$p" 2> /dev/null; done; pids=(); }

@@ -38,3 +38,7 @@ Zombie processes, counted from `/proc/PID/stat`, are the extra metric used when 
 ## E. Report style
 
 `web/report.html` summarizes the most recent hour: min/average/max per metric, minutes per mood, a CPU/memory SVG chart, a disk SVG chart, and print-friendly styling.
+
+## Known limits (good to know for the demo)
+- The guard measures a process with `ps pcpu`, which is the CPU averaged over the whole life of the process, not the CPU right now. Short-lived processes can look busy (this was Bug 1).
+- `yes`, `stress` and `stress-ng` are in `config/allowed-processes.txt` on purpose, so that our CPU stress test makes the pet Tired and not Scared.

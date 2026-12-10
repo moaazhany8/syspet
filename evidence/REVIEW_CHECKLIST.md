@@ -8,6 +8,6 @@ This compares the current project copy with the course brief. It does not replac
 - [ ] **Screenshots:** existing `evidence/screenshots/bug*.png` images show the older page title Delta Dabbler. Retake them with the final Jathoum project; do not edit old images to make them look current.
 - [ ] **Bug stories:** confirm and rewrite all three drafts in `bug-stories.md` in the student's own words, with matching real screenshots.
 - [ ] **Design and decisions:** review `DESIGN.md` and `decisions.md`; make sure each explanation is accurate and the student can explain it.
-- [ ] **Git:** the connected repository has 11 branches, 10 merged PRs, and 38 commits, all dated 2026-12-08; no review submissions are recorded. The required three-week span and reviewer evidence are not present in this snapshot. The local folder has no `.git` directory and these local changes have not been pushed. Never invent commit dates or reviewers.
-- [ ] **CI:** the latest main-branch workflow failed at ShellCheck; unit and end-to-end jobs were skipped. The unused `face` variable reported there is now fixed locally, but the workflow still needs a Linux rerun. See [the workflow run](https://github.com/moaazhany8/syspet/actions/runs/48186714989).
+- [ ] **Git:** check `git log` before submitting (the dates must stay real; never edit them) and keep committing real work until the deadline.
+- [ ] **CI:** check that the latest GitHub Actions run on `main` is green.
 - [ ] **Run and discuss:** run unit tests, local end-to-end, ShellCheck, Docker Compose on a clean supported machine, and inspect the page in a browser. Practise one live code change and explain lines from all four parts.

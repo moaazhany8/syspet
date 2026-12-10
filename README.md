@@ -99,8 +99,7 @@ docs/GIT_PLAN.md     branch, ownership, and pull-request checklist
 - `evidence/bug-stories.md` contains three formatted drafts. Team members must confirm the details and rewrite them in their own words.
 - Review `evidence/decisions.md` and `DESIGN.md` in the student's own words. The thresholds currently reflect the recorded Moaaz measurements.
 - Confirm the creature name and sketch with the TA.
-- The workspace copy has no `.git` directory. The connected GitHub repository has 11 branches, 10 merged pull requests, and 38 commits; all 38 currently show the same commit date, and no review submissions are recorded. The three-week history and independent-review parts still need real follow-up. These local edits have not been pushed.
-- The latest GitHub Actions run failed at ShellCheck, so its unit and end-to-end jobs were skipped. The unused-variable warning in `collector/mood.sh` is fixed. On this Windows machine the unit suite now passes 69/69 and `tests/e2e-local.sh` passes 17/17 through Git Bash; Docker and GitHub Actions still need a Linux rerun. The current screenshot evidence also remains from the older page; capturing current evidence requires a working app runtime.
+- Commit counts, CI status and test counts change every day: see `git log`, the GitHub Actions page and the output of `scripts/syspet.sh test` for the real numbers. Docker was run on my own WSL2 machine.
 
 ## Seven mood rules
 

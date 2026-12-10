@@ -24,7 +24,7 @@ sleep 1
 export DATA_DIR="$TMP/data" HOST_PROC="$P" HOST_SYS=/nonexistent SS_CMD=no-such-ss
 export INTERVAL=1 DWELL=2 GUARD_WINDOW=3 SLEEP_SECONDS=100000 DISK_HUNGRY=-1 DISK_HUNGRY_LEAVE=-1 ZOMBIE_FEVER=1000
 bash "$ROOT/collector/collect.sh" 2> "$TMP/collector.log" & COL=$!
-mood() { grep -o '"mood":"[a-z]*"' "$DATA_DIR/status.json" | cut -d'"' -f4; }
+mood() { grep -o '"mood":"[a-z]*"' "$DATA_DIR/status.json" 2> /dev/null | cut -d'"' -f4; }
 wait_for() {   # wait_for WANTED_MOOD MAX_SECONDS
   for _ in $(seq 1 "$2"); do [[ $(mood) == "$1" ]] && return 0; sleep 1; done; return 1
 }
@@ -36,6 +36,7 @@ wait_for tired 12; t "busy CPU -> tired within 12 s" "tired" "$(mood)"
 echo "phase 3: CPU calm again"; echo idle > "$TMP/mode"
 wait_for happy 12; t "calm CPU -> happy within 12 s" "happy" "$(mood)"
 echo "phase 4: the guard dog logs an event"
+# NOTE: this stage simulates the guard event on purpose (the real guard checks are covered in tests/run.sh)
 echo "$(date +%s)|ports|new listening port: tcp 0.0.0.0:4444" >> "$DATA_DIR/guard-events.log"
 wait_for scared 6; t "guard event -> scared" "scared" "$(mood)"
 t "scared reason mentions the guard dog" "1" "$(grep -c 'Guard dog: ports: new listening port' "$DATA_DIR/status.json")"

@@ -12,13 +12,30 @@ epoch_of_line() {
   date -d "$ts" +%s 2> /dev/null
 }
 
-# count_recent_failures FILE: failure lines inside the window (only the last 500 lines are read)
+# count_recent_failures FILE: new failure lines inside the window.
 count_recent_failures() {
-  local line t n=0 limit=$(( $(now) - LOGIN_WINDOW ))
+  local file="$1" line t n=0 limit=$(( $(now) - LOGIN_WINDOW ))
+  local lines offset offset_file
+  mkdir -p "${LOGIN_OFFSET_DIR:-$BASELINE_DIR}"
+  offset_file="${LOGIN_OFFSET_DIR:-$BASELINE_DIR}/login-$(printf '%s' "$file" |
+    cksum | awk '{print $1}').offset"
+  lines=$(wc -l < "$file" | tr -d ' ')
+  offset=0
+  if [[ -f $offset_file ]]; then
+    read -r offset < "$offset_file"
+    (( lines < offset )) && offset=0
+  elif (( lines > 0 )); then
+    printf '%s\n' "$lines" > "$offset_file"
+    return 0
+  fi
+  (( offset < 0 )) && offset=0
+  (( offset > lines )) && offset=0
+  printf '%s\n' "$lines" > "$offset_file"
   while IFS= read -r line; do
     t=$(epoch_of_line "$line")
     [[ -n $t ]] && (( t >= limit )) && n=$((n + 1))
-  done < <(tail -n 500 "$1" 2> /dev/null | grep -Ei 'failed password|authentication failure|invalid user')
+  done < <(sed -n "$((offset + 1)),${lines}p" "$file" 2> /dev/null |
+    grep -Ei 'failed password|authentication failure|invalid user')
   echo "$n"
 }
 

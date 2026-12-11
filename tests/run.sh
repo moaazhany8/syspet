@@ -154,11 +154,16 @@ t "files: removed file is named"  "1" "$(grep -c 'file removed: .*/w/b' "$GUARD_
 : > "$GUARD_EVENTS_FILE"; export AUTH_LOGS="$TMP/auth.log" LOGIN_FAILS=5 LOGIN_WINDOW=300
 { for _ in 1 2 3; do echo "$(date '+%b %e %H:%M:%S') h sshd[1]: Failed password for root from 1.2.3.4 port 22 ssh2"; done
   for _ in 4 5; do echo "$(date -Iseconds) h sshd[1]: Failed password for invalid user x from 1.2.3.4"; done; } > "$TMP/auth.log"
-guard "check_logins"; t "logins: 5 recent failures (syslog + ISO format) -> event" "1" "$(events)"
+guard "check_logins"; t "logins: first run learns existing failures" "0" "$(events)"
+{ for _ in 1 2 3 4 5; do echo "$(date '+%b %e %H:%M:%S') h sshd[1]: Failed password for root"; done; } >> "$TMP/auth.log"
+guard "check_logins"; t "logins: first new batch triggers" "1" "$(events)"
+: > "$GUARD_EVENTS_FILE"
+{ for _ in 1 2 3 4 5; do echo "$(date -Iseconds) h sshd[1]: Failed password for invalid user x"; done; } >> "$TMP/auth.log"
+guard "check_logins"; t "logins: second new batch is also detected" "1" "$(events)"
 : > "$GUARD_EVENTS_FILE"
 { for _ in 1 2 3 4; do echo "$(date '+%b %e %H:%M:%S') h sshd[1]: Failed password for root"; done
   for _ in 1 2 3; do echo "$(date -d '2 hours ago' '+%b %e %H:%M:%S') h sshd[1]: Failed password for old"; done; } > "$TMP/auth.log"
-guard "check_logins"; t "logins: 4 recent + 3 old failures -> no event (sliding window)" "0" "$(events)"
+guard "check_logins"; t "logins: log shrink resets offset without alert" "0" "$(events)"
 t "logins: a missing log is not an error" "0" "$(AUTH_LOGS=/nonexistent guard "check_logins"; events)"
 
 : > "$GUARD_EVENTS_FILE"; export PS_CMD="$FX/fake-ps.sh" FAKE_PS_FILE="$TMP/ps.txt" UNKNOWN_CPU_PCT=60 UNKNOWN_CPU_SAMPLES=3

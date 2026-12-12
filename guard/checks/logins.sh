@@ -26,6 +26,7 @@ count_recent_failures() {
     (( lines < offset )) && offset=0
   elif (( lines > 0 )); then
     printf '%s\n' "$lines" > "$offset_file"
+    printf '0\n'
     return 0
   fi
   (( offset < 0 )) && offset=0

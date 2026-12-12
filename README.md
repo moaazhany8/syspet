@@ -35,7 +35,10 @@ The course asks each member to draw at least one of the seven faces and asks the
 
 ## Run it
 
-Needs Linux, WSL Ubuntu/Kali, or a VM; Bash, awk, Python 3, and standard Linux tools. Docker mode also needs Docker Engine or Docker Desktop with Compose v2.
+Needs Linux, WSL Ubuntu/Kali, or a VM; Bash, awk, and standard Linux tools.
+Python is not used by the collector, brain, guard, or web code; it is only an optional
+helper for the local server, demo tour, memory stress, and port trigger scripts.
+Docker mode is optional for this handoff and needs Docker Engine or Docker Desktop with Compose v2.
 
 ```bash
 # Local mode: collector, brain, guard, and web page (Ctrl-C stops the services)
@@ -89,7 +92,7 @@ docs/GIT_PLAN.md     branch, ownership, and pull-request checklist
 | 3 | Alert on threshold crossing | Mood changes are written to `data/alerts.log` and shown in the page |
 | 4 | Prediction with a reason | `brain/brain.sh --once` writes `data/prediction.json` |
 | 5 | At least two defensive checks | Four checks: ports, file hashes, failed logins, and unknown busy processes |
-| 6 | Compose starts on a clean machine | `docker-compose.yml`; clean-machine behavior still needs confirmation |
+| 6 | Optional Compose mode | `docker-compose.yml`; not required for the local Bash/web review |
 | 7 | Last-hour HTML report | `web/report.html` and `web/report.js` |
 
 ## Evidence still needed for the course hand-in
@@ -99,7 +102,7 @@ docs/GIT_PLAN.md     branch, ownership, and pull-request checklist
 - `evidence/bug-stories.md` contains three formatted drafts. Team members must confirm the details and rewrite them in their own words.
 - Review `evidence/decisions.md` and `DESIGN.md` in the student's own words. The thresholds currently reflect the recorded Moaaz measurements.
 - Confirm the creature name and sketch with the TA.
-- Commit counts, CI status and test counts change every day: see `git log`, the GitHub Actions page and the output of `scripts/syspet.sh test` for the real numbers. Docker was run on my own WSL2 machine.
+- Commit counts, CI status and test counts change every day: see `git log`, the GitHub Actions page and the output of `scripts/syspet.sh test` for the real numbers. Docker is optional for this handoff.
 
 ## Seven mood rules
 

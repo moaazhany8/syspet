@@ -2,13 +2,13 @@
 
 The brief asks for three real bugs explained in the team's own words. These drafts summarize the project notes and screenshots already in this folder. Confirm every detail against the original run and rewrite the explanations personally before submission. The existing screenshots show an older page title (“Delta Dabbler”); retake them with the final Jathoum page before counting them as final evidence.
 
-## Bug 1: The pet became scared during normal CPU stress
+## Bug 1: The pet became scared during normal CPU stress (historical draft)
 
 - **Observed:** During the CPU experiment, the guard reported `apt-extracttemp`, `mandb`, `ps`, and `head` as unknown busy processes while CPU use was about 12%. Screenshot: `screenshots/bug1.png`.
 - **What we first thought:** The guard had found a suspicious process.
-- **Cause recorded in the project notes:** The check used `ps -eo pcpu`, whose lifetime average can look high for short-lived commands. Some commands were also part of the guard's own pipeline.
-- **Fix recorded in the project notes:** Add known short-lived system commands to `config/allowed-processes.txt`. The longer-term improvement is to measure CPU over two readings or exclude the guard's own pipeline.
-- **Student check:** Confirm the allowlist change and its effect on the original machine.
+- **Cause recorded in the historical project notes:** The earlier check used `ps -eo pcpu`, whose lifetime average can look high for short-lived commands. Some commands were also part of the guard's own pipeline.
+- **Fix recorded in the historical notes:** Add known short-lived system commands to `config/allowed-processes.txt`. The current implementation additionally samples `/proc/PID/stat` twice and calculates a CPU delta for tracked PIDs.
+- **Student check:** Confirm the original event, the allowlist change, and the current delta-sampling behavior on the project machine. Do not present the old screenshot as proof of the current implementation.
 
 ## Bug 2: Switching between local and Docker caused false guard alerts
 

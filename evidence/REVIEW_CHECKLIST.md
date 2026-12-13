@@ -5,7 +5,7 @@ This compares the current project copy with the course brief. It does not replac
 ## Verified in the repository or CI
 
 - [x] Four implementation parts are present: collector/senses, face/web, brain, and guard dog.
-- [x] The current test suite reports 74 unit tests passed and the local E2E reports 18 checks passed.
+- [x] The unified-tree verification reports 82 unit tests passed and the local E2E reports 18 checks passed.
 - [x] The latest recorded GitHub Actions run for `main` is green.
 - [x] Temperature code reads real `/sys` thermal zones and returns `NA` when unavailable; it does not generate random temperature data.
 - [x] The report page contains the last-hour summary, mood minutes, and CPU/memory and disk charts.
@@ -15,7 +15,7 @@ These checks are code/CI verification only. They are not a substitute for person
 ## Still required from the student
 
 - [x] **Creature registration:** the user confirms that the TA approved Jathoum. Keep the actual confirmation/sketch file if the course asks for an attachment.
-- [x] **Student-drawn face:** Moaaz confirms he drew the Worried face; PR #18 updates the face-author table and includes the rendered-face gallery. Merge PR #18 before the final hand-in so the code, table, and image are together.
+- [x] **Student-drawn face:** Moaaz confirms he drew the Worried face; PR #18 updates the face-author table and includes the rendered-face gallery; it is merged so the code, table, and image are together.
 - [x] **Stress diary:** Moaaz has CPU, disk, and memory experiments recorded. The CPU, disk, and memory captures show the final Jathoum page beside the terminal with username and hostname, and their notes identify matching history rows. The supplementary `cpu-page-tired.png` is page-only; the complete CPU proof is `cpu.png`.
 - [x] **Historical bug screenshots:** keep `evidence/screenshots/bug*.png` labelled as historical Delta Dabbler captures. Do not relabel or discard them. The current Jathoum stress screenshots are tracked separately under `evidence/stress-diary/moaaz/screenshots/`.
 - [ ] **Bug stories:** confirm and rewrite all three drafts in `bug-stories.md` in the student's own words, with matching real screenshots.

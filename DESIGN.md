@@ -29,7 +29,7 @@ A new mood must win two samples (`DWELL=2`); scared is immediate. Priority: scar
 
 ## C. Personality
 
-Jathoum is a night creature from Arab folklore with two horns that sits on your chest while you sleep. It speaks in short first-person sentences. When tired, it gets a headache and says its head is splitting. The working faces in `config/moods.conf` are ASCII; at least one face still needs the student's own drawing and an author entry in `README.md`. The live page shows the current ASCII face plus an illustrated SVG Jathoum: pale periwinkle body, golden horns, one face and one accent colour per mood, and a small gallery of all seven faces.
+Jathoum is a night creature from Arab folklore with two horns that sits on your chest while you sleep. It speaks in short first-person sentences. When tired, it gets a headache and says its head is splitting. The faces in `config/moods.conf` are ASCII; the Worried face `^(*.*)^?` is recorded as drawn by Moaaz in `README.md`. The live page shows the current ASCII face plus an illustrated SVG Jathoum: pale periwinkle body, golden horns, one face and one accent colour per mood, and a small gallery of all seven faces.
 
 ## D. Extra metric
 

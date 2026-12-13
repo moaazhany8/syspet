@@ -24,10 +24,10 @@ accept_files() {
 check_files() {
   local base="$BASELINE_DIR/hashes.txt" kind path
   [[ -f $base ]] || { accept_files; return 0; }
-  # awk reads the baseline first (NR==FNR), then the current list, and prints what differs.
+  # Identify the baseline by filename: NR==FNR fails when the baseline contains no rows.
   while read -r kind path; do
     emit files "file $kind: $path"
-  done < <(awk 'NR == FNR { b[$2] = $1; next } { c[$2] = $1 }
+  done < <(awk 'FILENAME == ARGV[1] { b[$2] = $1; next } { c[$2] = $1 }
        END { for (p in c) { if (!(p in b)) print "added", p; else if (b[p] != c[p]) print "modified", p }
              for (p in b) if (!(p in c)) print "removed", p }' "$base" <(list_hashes) | sort)
 }

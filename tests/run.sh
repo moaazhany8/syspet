@@ -151,19 +151,49 @@ t "files: modified file is named" "1" "$(grep -c 'file modified: .*/w/a' "$GUARD
 t "files: added file is named"    "1" "$(grep -c 'file added: .*/w/c' "$GUARD_EVENTS_FILE")"
 t "files: removed file is named"  "1" "$(grep -c 'file removed: .*/w/b' "$GUARD_EVENTS_FILE")"
 
+mkdir -p "$TMP/w-empty" "$TMP/g/empty"
+export BASELINE_DIR="$TMP/g/empty" WATCH_FILES="$TMP/w-empty"; : > "$GUARD_EVENTS_FILE"
+guard "check_files"; t "files: empty baseline learns no files" "0" "$(events)"
+echo new > "$TMP/w-empty/new"; guard "check_files"
+t "files: file added after empty baseline is detected" "1" "$(events)"
+t "files: empty-baseline event names the file" "1" "$(grep -c 'file added: .*/w-empty/new' "$GUARD_EVENTS_FILE")"
+export BASELINE_DIR="$TMP/g/base" WATCH_FILES="$TMP/w"
+
 : > "$GUARD_EVENTS_FILE"; export AUTH_LOGS="$TMP/auth.log" LOGIN_FAILS=5 LOGIN_WINDOW=300
 { for _ in 1 2 3; do echo "$(date '+%b %e %H:%M:%S') h sshd[1]: Failed password for root from 1.2.3.4 port 22 ssh2"; done
   for _ in 4 5; do echo "$(date -Iseconds) h sshd[1]: Failed password for invalid user x from 1.2.3.4"; done; } > "$TMP/auth.log"
-guard "check_logins"; t "logins: first run learns existing failures" "0" "$(events)"
-{ for _ in 1 2 3 4 5; do echo "$(date '+%b %e %H:%M:%S') h sshd[1]: Failed password for root"; done; } >> "$TMP/auth.log"
-guard "check_logins"; t "logins: first new batch triggers" "1" "$(events)"
-: > "$GUARD_EVENTS_FILE"
-{ for _ in 1 2 3 4 5; do echo "$(date -Iseconds) h sshd[1]: Failed password for invalid user x"; done; } >> "$TMP/auth.log"
-guard "check_logins"; t "logins: second new batch is also detected" "1" "$(events)"
-: > "$GUARD_EVENTS_FILE"
-{ for _ in 1 2 3 4; do echo "$(date '+%b %e %H:%M:%S') h sshd[1]: Failed password for root"; done
-  for _ in 1 2 3; do echo "$(date -d '2 hours ago' '+%b %e %H:%M:%S') h sshd[1]: Failed password for old"; done; } > "$TMP/auth.log"
-guard "check_logins"; t "logins: log shrink resets offset without alert" "0" "$(events)"
+login_err=$(guard "check_logins" 2>&1)
+t "logins: first run learns existing failures" "0" "$(events)"
+t "logins: first baseline prints no arithmetic diagnostic" "" "$login_err"
+
+export AUTH_LOGS="$TMP/auth-window.log" LOGIN_FAILS=5 LOGIN_WINDOW=60
+: > "$TMP/auth-window.log"; : > "$GUARD_EVENTS_FILE"; guard "check_logins"
+{ for _ in 1 2 3; do echo "$(date -Iseconds) h sshd[1]: Failed password for root"; done; } >> "$TMP/auth-window.log"
+guard "check_logins"; t "logins: fewer than threshold after one poll" "0" "$(events)"
+{ for _ in 1 2; do echo "$(date -d '2 minutes ago' -Iseconds) h sshd[1]: Failed password for old"; done; } >> "$TMP/auth-window.log"
+guard "check_logins"; t "logins: expired failures do not count" "0" "$(events)"
+{ for _ in 1 2; do echo "$(date -Iseconds) h sshd[1]: Failed password for root"; done; } >> "$TMP/auth-window.log"
+guard "check_logins"; t "logins: counts recent failures across polls" "1" "$(events)"
+
+export AUTH_LOGS="$TMP/auth-copytruncate.log" LOGIN_FAILS=5 LOGIN_WINDOW=300
+{ for _ in 1 2 3 4 5; do echo "$(date -d '2 hours ago' '+%b %e %H:%M:%S') h sshd[1]: Failed password for old"; done; } > "$TMP/auth-copytruncate.log"
+: > "$GUARD_EVENTS_FILE"; guard "check_logins"
+{ for _ in 1 2 3 4 5; do echo "$(date -Iseconds) h sshd[1]: Failed password for root"; done; } > "$TMP/auth-copytruncate.log"
+guard "check_logins"; t "logins: same-size copytruncate replacement is counted" "1" "$(events)"
+
+export AUTH_LOGS="$TMP/auth-rotate.log"
+{ for _ in 1 2 3 4 5; do echo "$(date -d '2 hours ago' '+%b %e %H:%M:%S') h sshd[1]: Failed password for old"; done; } > "$TMP/auth-rotate.log"
+: > "$GUARD_EVENTS_FILE"; guard "check_logins"
+{ for _ in 1 2 3 4 5; do echo "$(date -Iseconds) h sshd[1]: Failed password for root"; done; } > "$TMP/auth-rotate.new"
+mv "$TMP/auth-rotate.new" "$TMP/auth-rotate.log"
+guard "check_logins"; t "logins: new-inode rotation with same line count is counted" "1" "$(events)"
+
+export AUTH_LOGS="$TMP/auth-shrink.log"
+{ for _ in 1 2 3 4 5; do echo "$(date -d '2 hours ago' '+%b %e %H:%M:%S') h sshd[1]: Failed password for old"; done; } > "$TMP/auth-shrink.log"
+: > "$GUARD_EVENTS_FILE"; guard "check_logins"
+{ for _ in 1 2 3 4; do echo "$(date -Iseconds) h sshd[1]: Failed password for root"; done
+  for _ in 1 2 3; do echo "$(date -d '2 hours ago' '+%b %e %H:%M:%S') h sshd[1]: Failed password for old"; done; } > "$TMP/auth-shrink.log"
+guard "check_logins"; t "logins: truncated log counts only recent failures" "0" "$(events)"
 t "logins: a missing log is not an error" "0" "$(AUTH_LOGS=/nonexistent guard "check_logins"; events)"
 
 : > "$GUARD_EVENTS_FILE"; export PS_CMD="$FX/fake-ps.sh" FAKE_PS_FILE="$TMP/ps.txt" UNKNOWN_CPU_PCT=60 UNKNOWN_CPU_SAMPLES=3
@@ -174,6 +204,13 @@ guard "check_procs; check_procs; check_procs"; t "procs: 3 checks in a row -> ev
 guard "check_procs; check_procs; check_procs"; t "procs: an allowed name never alerts" "0" "$(events)"
 echo " 4244 20.0 evilminer" > "$TMP/ps.txt"
 guard "check_procs; check_procs; check_procs"; t "procs: below the CPU limit -> no event" "0" "$(events)"
+: > "$GUARD_EVENTS_FILE"; : > "$TMP/allowed-processes.txt"
+for i in 1 2 3 4 5; do printf 'trusted%s\n' "$i" >> "$TMP/allowed-processes.txt"; done
+export ALLOWED_PROCESSES_FILE="$TMP/allowed-processes.txt"
+{ for i in 1 2 3 4 5; do printf '90000%s 99.0 trusted%s\n' "$i" "$i"; done
+  echo '900006 99.0 evilminer'; } > "$TMP/ps.txt"
+guard "check_procs; check_procs; check_procs"
+t "procs: detects an unknown busy process after the first five" "1" "$(events)"
 : > "$GUARD_EVENTS_FILE"
 guard "emit x same; emit x same; emit x other"; t "emit: the same event is logged once (GUARD_REPEAT)" "2" "$(events)"
 

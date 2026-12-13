@@ -97,8 +97,8 @@ docs/GIT_PLAN.md     branch, ownership, and pull-request checklist
 
 ## Evidence still needed for the course hand-in
 
-- The brief calls for three stress experiments per member. This copy contains CPU, disk, and memory notes for Moaaz. Make sure the required experiment records and screenshots are included.
-- The three screenshots in `evidence/screenshots/bug*.png` show an older page title, “Delta Dabbler,” rather than Jathoum. Retake evidence with the final project before treating those screenshots as final proof. Keep the original files unchanged as historical records.
+- The brief calls for three stress experiments per member. For Moaaz, this branch contains CPU, disk, and memory notes plus current Jathoum screenshots under `evidence/stress-diary/moaaz/screenshots/`. The notes identify matching history rows, and the screenshots show the terminal username and hostname. Moaaz confirms this is a one-person project.
+- The images in `evidence/screenshots/bug*.png` are historical Delta Dabbler captures. Keep them unchanged and labelled as historical; do not use them as current Jathoum stress screenshots. The current Jathoum stress captures are stored separately in the stress diary.
 - `evidence/bug-stories.md` contains three formatted drafts. Team members must confirm the details and rewrite them in their own words.
 - Review `evidence/decisions.md` and `DESIGN.md` in the student's own words. The thresholds currently reflect the recorded Moaaz measurements.
 - Confirm the creature name and sketch with the TA.

@@ -1,6 +1,6 @@
 # Git plan (real history only)
 
-This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. At this review, `main` is commit `c023cc6`, the visible history contains 49 commits, and those commits span three calendar dates (2026-12-09 through 2026-12-11). The repository has the four required part branches and additional working branches. Pull requests are present and merged, but no independent submitted review was confirmed in the fetched GitHub data. The required three-week span and independent-review evidence are therefore not established.
+This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. At this review, `main` is commit `c023cc6`, with 49 commits dated across 2026-12-09 through 2026-12-11. The four required part branches exist. Earlier PRs are merged, while PRs #16–#19 are open; no independent submitted review is visible in GitHub. The required three-week span and independent-review evidence are therefore not established.
 
 The brief asks for: one repository per team, one branch per part (`senses`, `face`, `brain`, `guard-dog`),
 pull requests reviewed by ANOTHER member, at least 15 meaningful commits over at least 3 weeks.

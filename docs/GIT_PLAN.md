@@ -1,6 +1,6 @@
 # Git plan (real history only)
 
-This file is a checklist, not proof of Git activity. The project folder supplied for this review has no `.git` directory. The connected GitHub repository currently has 11 branches, 10 merged pull requests, and 38 commits, all dated 2026-12-08. No pull-request review submissions are recorded. The three-week span and independent-review evidence therefore remain unmet in the current GitHub snapshot. Local handoff changes have not been pushed.
+This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. At this review, `main` is commit `c30e848`, with 52 commits across only four calendar days. The four required part branches exist. PRs #18, #19, and #20 are merged; PR #17 is the remaining hand-in PR being synchronized, and PR #16 is an older duplicate to close after PR #17 merges. No independent submitted review is visible in GitHub. The required three-week span and independent-review evidence are therefore not established.
 
 The brief asks for: one repository per team, one branch per part (`senses`, `face`, `brain`, `guard-dog`),
 pull requests reviewed by ANOTHER member, at least 15 meaningful commits over at least 3 weeks.
@@ -50,8 +50,8 @@ Do not use this suggested sequence to fabricate past commits, dates, branches, r
 
 Repository: [moaazhany8/syspet](https://github.com/moaazhany8/syspet)
 
-Branches: `main`, `senses`, `face`, `brain`, `guard-dog`, `infra`, `tests`, `docs`, `design-tuning`, `creature`, and `final-docs`.
+Branches observed in the current GitHub snapshot include: `main`, `senses`, `face`, `brain`, `guard-dog`, `infra`, `tests`, `docs`, `design-tuning`, `creature`, `final-docs`, `docs-refresh`, `polish`, `harden-guard-e2e-login`, and `syspet-updates`.
 
-All ten pull requests are merged, but GitHub reports no submitted reviews for them. The commit count is above 15, but all commits currently have the same calendar date, so the required three-week span is not established. Keep the existing history intact; do not rewrite dates.
+Pull requests, including the merged hardening PR #15, are present in GitHub. Do not claim a second-member review unless a submitted review is visible in GitHub. The commit count is above 15, but the current dates cover only four calendar days, so the required three-week span is not established. Keep the existing history intact; do not rewrite dates.
 
-The latest Actions run for the current `main` failed at ShellCheck, and its unit/e2e jobs were skipped. The warnings reported in that run have local fixes, but these local changes could not be checked or pushed from this Windows environment.
+The latest recorded Actions run for the current `main` succeeded, including ShellCheck, unit tests, local E2E, and Compose configuration validation. See the workflow link in the review notes or the GitHub Actions page for the run details. This success does not create missing evidence, reviews, or a three-week history.

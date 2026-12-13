@@ -101,7 +101,7 @@ docs/GIT_PLAN.md     branch, ownership, and pull-request checklist
 - The images in `evidence/screenshots/bug*.png` are historical Delta Dabbler captures. Keep them unchanged and labelled as historical; do not use them as current Jathoum stress screenshots. The current Jathoum stress captures are stored separately in the stress diary.
 - `evidence/bug-stories.md` contains three formatted drafts. Team members must confirm the details and rewrite them in their own words.
 - Review `evidence/decisions.md` and `DESIGN.md` in the student's own words. The thresholds currently reflect the recorded Moaaz measurements.
-- Confirm the creature name and sketch with the TA.
+- Moaaz confirms that the TA approved Jathoum. Keep the registration/sketch proof if the course asks for an attachment.
 - Commit counts, CI status and test counts change every day: see `git log`, the GitHub Actions page and the output of `scripts/syspet.sh test` for the real numbers. Docker is optional for this handoff.
 
 ## Seven mood rules

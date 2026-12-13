@@ -10,6 +10,6 @@
 - **Visible reading:** Disk free 99.4%; CPU 2.3%; memory 4.2%.
 - **Temperature:** `no sensor`; no synthetic temperature value was used.
 - **Screenshot:** `screenshots/disk-current.png`
-- **Matching history row:** copy the real matching row from `data/history.csv` after the run; do not invent it.
+- **Matching history row:** `1797122195,2.3,4.2,99.4,0.69,NA,0,11,0.0,0.0,happy` — matches the 2.3% CPU, 4.2% memory, 99.4% free disk, and `Happy` capture; the page rounds the load visually.
 
 The unchanged original `disk.md` remains the existing diary record. This file records the new capture separately.

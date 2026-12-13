@@ -10,6 +10,6 @@
 - **Visible reading:** CPU 99.7%, load 12.04, memory 4.5%.
 - **Temperature:** `no sensor`; no synthetic temperature value was used.
 - **Screenshot:** `screenshots/cpu.png`
-- **Matching history row:** copy the real matching row from `data/history.csv` after the run; do not invent it.
+- **Matching history row:** `1797121994,99.7,4.5,99.5,12.04,NA,0,11,0.0,0.0,tired` — matches the CPU, memory, load, and mood visible in the capture.
 
 This capture supplements the original `cpu.md` diary and does not replace it.

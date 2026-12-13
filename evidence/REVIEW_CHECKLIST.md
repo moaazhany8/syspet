@@ -15,9 +15,9 @@ These checks are code/CI verification only. They are not a substitute for person
 ## Still required from the student
 
 - [x] **Creature registration:** the user confirms that the TA approved Jathoum. Keep the actual confirmation/sketch file if the course asks for an attachment.
-- [ ] **Student-drawn face:** draw at least one of the seven ASCII faces personally and update the face-author table in `README.md`. The current faces are working expressions; earlier project notes say AI suggested the first draft.
-- [ ] **Stress diary:** run CPU, disk, and memory experiments on every required member's own machine. Include commands and times, a screenshot of the final Jathoum page showing username and hostname, and matching history rows.
-- [ ] **Screenshots:** existing `evidence/screenshots/bug*.png` images show the older page title Delta Dabbler. Retake them with the final Jathoum project; do not edit old images to make them look current.
+- [x] **Student-drawn face:** Moaaz confirms he drew the Worried face; PR #18 updates the face-author table and includes the rendered-face gallery. Merge PR #18 before the final hand-in so the code, table, and image are together.
+- [x] **Stress diary:** Moaaz has CPU, disk, and memory experiments recorded. The CPU, disk, and memory captures show the final Jathoum page beside the terminal with username and hostname, and their notes identify matching history rows. The supplementary `cpu-page-tired.png` is page-only; the complete CPU proof is `cpu.png`.
+- [x] **Historical bug screenshots:** keep `evidence/screenshots/bug*.png` labelled as historical Delta Dabbler captures. Do not relabel or discard them. The current Jathoum stress screenshots are tracked separately under `evidence/stress-diary/moaaz/screenshots/`.
 - [ ] **Bug stories:** confirm and rewrite all three drafts in `bug-stories.md` in the student's own words, with matching real screenshots.
 - [ ] **Design and decisions:** review `DESIGN.md` and `decisions.md`; make sure each explanation is accurate and the student can explain it.
 - [ ] **Git:** check `git log` before submitting (the dates must stay real; never edit them) and keep committing real work until the deadline.

@@ -37,7 +37,7 @@ check_procs() {
     PROC_STREAK[$key]=$(( ${PROC_STREAK[$key]:-0} + 1 ))
     (( PROC_STREAK[$key] >= UNKNOWN_CPU_SAMPLES )) &&
       emit procs "unknown process $comm (pid $pid) keeps the CPU busy"
-  done < <("$PS_CMD" -eo pid=,pcpu=,comm= --sort=-pcpu 2> /dev/null | head -n 5)
+  done < <("$PS_CMD" -eo pid=,pcpu=,comm= --sort=-pcpu 2> /dev/null)
   for key in "${!PROC_STREAK[@]}"; do                                  # forget calm/dead processes
     [[ $seen == *" $key "* ]] || unset "PROC_STREAK[$key]"
   done

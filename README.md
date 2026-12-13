@@ -30,7 +30,7 @@ The course asks each member to draw at least one of the seven faces and asks the
 | hungry | `^(o~o)^?` | Pending student drawing and attribution |
 | feverish | `^(>_<)^~` | Pending student drawing and attribution |
 | scared | `^(O_O)^!` | Pending student drawing and attribution |
-| worried | `^(_._)^?` | Pending student drawing and attribution |
+| worried | `^(*.*)^?` | Moaaz |
 | sleeping | `^(-v-)^zZ` | Pending student drawing and attribution |
 
 ## Run it

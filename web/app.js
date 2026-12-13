@@ -17,7 +17,7 @@ const FALLBACK_MOODS = {
   hungry:   { face: '^(o~o)^?',   sentence: 'My disk pantry is almost empty.' },
   feverish: { face: '^(>_<)^~',   sentence: 'I feel hot and itchy.' },
   scared:   { face: '^(O_O)^!',   sentence: 'I heard something suspicious!' },
-  worried:  { face: '^(_._)^?',   sentence: 'I think trouble is coming soon.' },
+  worried:  { face: '^(*.*)^?',   sentence: 'I think trouble is coming soon.' },
   sleeping: { face: '^(-v-)^zZ',  sentence: 'Shh... I am sitting on your chest, napping.' },
   offline:  { face: '(x_x)',      sentence: 'I cannot hear my senses.' },
 };

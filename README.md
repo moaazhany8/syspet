@@ -21,17 +21,17 @@ This project records Moaaz as the owner of all four parts.
 | Brain (prediction) | Moaaz | `brain` |
 | Guard dog | Moaaz | `guard-dog` |
 
-The course asks each member to draw at least one of the seven faces and asks the README to say who drew which face. The current face set began as AI suggestions, so replace at least one with the student's own design and record the real authorship below. See `config/moods.conf`.
+The course asks each member to draw at least one of the seven faces and asks the README to say who drew which face. The current face set began as AI-assisted suggestions. The Worried face is recorded as Moaaz's student-drawn face below. The one-person project only needs the owner to draw at least one face, and the remaining working faces are not claimed as student-drawn.
 
 | Mood | Working face (`config/moods.conf`) | Drawn by |
 |---|---|---|
-| happy | `^(^v^)^` | Pending student drawing and attribution |
-| tired | `^(-_-)^#` | Pending student drawing and attribution |
-| hungry | `^(o~o)^?` | Pending student drawing and attribution |
-| feverish | `^(>_<)^~` | Pending student drawing and attribution |
-| scared | `^(O_O)^!` | Pending student drawing and attribution |
+| happy | `^(^v^)^` | AI-assisted working face; not claimed as student-drawn |
+| tired | `^(-_-)^#` | AI-assisted working face; not claimed as student-drawn |
+| hungry | `^(o~o)^?` | AI-assisted working face; not claimed as student-drawn |
+| feverish | `^(>_<)^~` | AI-assisted working face; not claimed as student-drawn |
+| scared | `^(O_O)^!` | AI-assisted working face; not claimed as student-drawn |
 | worried | `^(*.*)^?` | Moaaz |
-| sleeping | `^(-v-)^zZ` | Pending student drawing and attribution |
+| sleeping | `^(-v-)^zZ` | AI-assisted working face; not claimed as student-drawn |
 
 ## Run it
 
@@ -99,8 +99,8 @@ docs/GIT_PLAN.md     branch, ownership, and pull-request checklist
 
 - The brief calls for three stress experiments per member. For Moaaz, this branch contains CPU, disk, and memory notes plus current Jathoum screenshots under `evidence/stress-diary/moaaz/screenshots/`. The notes identify matching history rows, and the screenshots show the terminal username and hostname. Moaaz confirms this is a one-person project.
 - The images in `evidence/screenshots/bug*.png` are historical Delta Dabbler captures. Keep them unchanged and labelled as historical; do not use them as current Jathoum stress screenshots. The current Jathoum stress captures are stored separately in the stress diary.
-- `evidence/bug-stories.md` contains three formatted drafts. Team members must confirm the details and rewrite them in their own words.
-- Review `evidence/decisions.md` and `DESIGN.md` in the student's own words. The thresholds currently reflect the recorded Moaaz measurements.
+- `evidence/bug-stories.md` contains three final formatted stories based on real project records. Manus assistance for two stories is recorded in `AI_LOG.md`; Moaaz must explain the details in his own words.
+- Review `evidence/decisions.md` and `DESIGN.md` before the discussion. The thresholds reflect the recorded Moaaz measurements, and he must be able to explain the reasons.
 - Moaaz confirms that the TA approved Jathoum. Keep the registration/sketch proof if the course asks for an attachment.
 - Commit counts, CI status and test counts change every day: see `git log`, the GitHub Actions page and the output of `scripts/syspet.sh test` for the real numbers. Docker is optional for this handoff.
 
@@ -110,4 +110,4 @@ Thresholds are configurable in `config/syspet.conf` and documented in `DESIGN.md
 
 ## Project status
 
-The code and earlier evidence files are included. This handoff corrected documentation and operational issues, but it did not invent Git history, measurements, screenshots, or student authorship. Complete the evidence checklist above with real project information.
+The code and evidence pack are prepared for submission. The handoff keeps real Git history, measurements, screenshots, and student authorship. The remaining preparation is rehearsal: run the local demo, practise one small live change, and explain the four parts and the evidence.

@@ -1,6 +1,6 @@
 # Git plan (real history only)
 
-This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. At this review, `main` is commit `c30e848`, with 52 commits across only four calendar days. The four required part branches exist. PRs #18, #19, and #20 are merged; PR #17 is the remaining hand-in PR being synchronized, and PR #16 is an older duplicate to close after PR #17 merges. No independent submitted review is visible in GitHub. The required three-week span and independent-review evidence are therefore not established.
+This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. At this review, `main` is commit `f93ce21`, with 53 commits across four calendar days. The four required part branches exist. PRs #17, #18, #19, and #20 are merged; PR #16 was closed as a duplicate. The project is a one-person project approved by the TA, and the TA said the three-week span is not a problem for this case.
 
 The brief asks for: one repository per team, one branch per part (`senses`, `face`, `brain`, `guard-dog`),
 pull requests reviewed by ANOTHER member, at least 15 meaningful commits over at least 3 weeks.
@@ -52,6 +52,6 @@ Repository: [moaazhany8/syspet](https://github.com/moaazhany8/syspet)
 
 Branches observed in the current GitHub snapshot include: `main`, `senses`, `face`, `brain`, `guard-dog`, `infra`, `tests`, `docs`, `design-tuning`, `creature`, `final-docs`, `docs-refresh`, `polish`, `harden-guard-e2e-login`, and `syspet-updates`.
 
-Pull requests, including the merged hardening PR #15, are present in GitHub. Do not claim a second-member review unless a submitted review is visible in GitHub. The commit count is above 15, but the current dates cover only four calendar days, so the required three-week span is not established. Keep the existing history intact; do not rewrite dates.
+Pull requests, including the merged hardening PR #15, are present in GitHub. This is a one-person project approved by the TA, so no second-member review is claimed. The TA said the four-day history is not a problem for this case. Keep the existing history intact; do not rewrite dates.
 
-The latest recorded Actions run for the current `main` succeeded, including ShellCheck, unit tests, local E2E, and Compose configuration validation. See the workflow link in the review notes or the GitHub Actions page for the run details. This success does not create missing evidence, reviews, or a three-week history.
+The latest recorded Actions run for the current `main` succeeded, including ShellCheck, unit tests, local E2E, and Compose configuration validation. See the workflow link in the review notes or the GitHub Actions page for the run details. This success covers code and CI only; the student must still explain the implementation and evidence in the discussion.

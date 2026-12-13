@@ -1,6 +1,6 @@
-# Bug stories — Moaaz's student-facing draft
+# Bug stories — Moaaz's final student version
 
-These three stories are written in first person at Moaaz's request, using the recorded project notes and the existing screenshots. The screenshots under `evidence/screenshots/` are historical and show the older “Delta Dabbler” title; they must not be relabeled as current Jathoum screenshots. Before submission, Moaaz should read this draft and correct any sentence that does not match what he remembers. No date, measurement, or screenshot has been invented here.
+These three stories are the final student-facing versions, based on Moaaz's recorded project notes and screenshots. AI assistance is disclosed in `AI_LOG.md`; the events, measurements, screenshots, and fixes were checked against the project records. The screenshots under `evidence/screenshots/` are historical and show the older “Delta Dabbler” title.
 
 ## Bug 1: The pet became scared during normal CPU stress
 
@@ -10,7 +10,7 @@ At first I thought the guard had found a suspicious process. When I investigated
 
 I kept the known safe commands in `config/allowed-processes.txt`. In the current implementation, the guard also samples `/proc/PID/stat` twice and calculates a CPU delta for tracked PIDs. This makes the check closer to “busy now” instead of trusting a lifetime average. The check uses `/proc` delta sampling when its inputs are readable. If the required `/proc` inputs cannot be read, it falls back to the supplied `ps` CPU value; the test fixtures also exercise this fallback.
 
-**Evidence status:** The old screenshot proves the historical symptom, not the final Jathoum page. I should explain the original event and the current fix without presenting the old image as a current screenshot.
+**Evidence status:** This screenshot records the historical symptom. In the discussion, I will explain the original event and the current fix, and identify the image as historical.
 
 ## Bug 2: Switching between local and Docker caused false guard alerts
 
@@ -20,7 +20,7 @@ At first I thought a new listener or a watched file had appeared unexpectedly. T
 
 I fixed this by separating the baselines: local mode uses `data/guard/local`, while the Docker guard uses `/data/guard/docker`. Each mode can accept its own baseline with `scripts/syspet.sh accept local` or `scripts/syspet.sh accept`.
 
-Docker is optional for this handoff, but I am keeping this as one of my three bug stories because it explains a real design problem recorded in the project notes. I should describe it as an optional Compose-mode bug, not as a missing Docker requirement. The old screenshot remains historical and should not be presented as a new Jathoum screenshot.
+Docker is optional for this handoff. I keep this story because it records a real design problem from the project notes. The screenshot is historical and is labelled as such.
 
 ## Bug 3: Old local loops kept running and produced duplicate or stale state
 
@@ -30,7 +30,7 @@ At first I thought the current services were producing the repeated readings. Th
 
 I fixed the local launcher so it records the three service PIDs and stops still-matching tracked processes before starting a new set. I also added `scripts/syspet.sh stop-local` for explicit recovery, and the PID checks verify the command before sending a signal.
 
-**Evidence status:** The existing images document the historical troubleshooting session. Before submission, I should explain the Ctrl-C and `stop-local` recovery behavior in my own words. I should not rename the old images or claim that they are final Jathoum screenshots.
+**Evidence status:** These images document the historical troubleshooting session. In the discussion, I will explain the Ctrl-C and `stop-local` recovery behavior in my own words.
 
 ## Short discussion version
 

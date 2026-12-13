@@ -10,9 +10,9 @@ The current `main` implementation has all four parts. The unified-tree verificat
 
 1. **Creature and authorship:** Moaaz confirms that the TA approved Jathoum and that he drew the Worried face. PR #18 records the face authorship and includes its gallery; it is merged. Keep the actual registration/sketch proof if the course asks for an attachment.
 2. **Stress diary:** complete for this one-person project. PR #17 contains Moaaz's CPU, disk, and memory notes and current Jathoum screenshots. The captures show terminal username and hostname, and the notes identify matching history rows.
-3. **Bug stories:** PR #19 contains three drafts based on recorded events and is merged. Moaaz must verify each account and keep the explanations in his own words. Existing `evidence/screenshots/` images are historical Delta Dabbler captures; do not relabel them as current Jathoum proof. Check the original course brief or TA's instructions for the exact screenshot format before deciding whether any new capture is required.
-4. **Decision log:** PR #19 contains the decision record. Moaaz should verify the thresholds against his diary and make sure he can explain the reasons in his own words. Keep the `AI_LOG.md` disclosure.
-5. **Git and discussion:** the required branches and PRs exist. The current `main` history has 52 commits across four calendar days, not three weeks, and GitHub shows no independent submitted reviews. Since Moaaz says he is working alone, ask the TA whether the peer-review and time-span criteria have a solo-project exception. Keep all dates real. Practise a live threshold change and a short explanation of each part.
+3. **Bug stories:** PR #19 contains the three final bug stories based on recorded events and is merged. Two stories were drafted with Manus assistance, which is recorded in `AI_LOG.md`; Moaaz checked the evidence and must be able to explain every story in his own words. Existing `evidence/screenshots/` images are historical Delta Dabbler captures; do not relabel them as current Jathoum proof. Check the original course brief or TA's instructions for the exact screenshot format before deciding whether any new capture is required.
+4. **Decision log:** PR #19 contains the decision record. Moaaz has reviewed the thresholds against his diary and must be able to explain the reasons in his own words. Keep the `AI_LOG.md` disclosure.
+5. **Git and discussion:** the required branches and PRs exist. Moaaz received the TA's approval to work alone, and the TA said the three-week span is not a problem for this case. Keep all dates real. Practise a live threshold change and a short explanation of each part.
 
 ## Suggested capture procedure
 
@@ -31,4 +31,4 @@ Replace `<real-name>`; do not commit the literal placeholder. Copy only real obs
 
 ## Current honest status
 
-Moaaz’s CPU, disk, and memory stress evidence is complete for the one-person project. PR #18 contains the Worried-face authorship update and gallery, and is merged. The bug-story drafts and decision explanations still need Moaaz’s personal review. GitHub does not show the required three-week history or an independent submitted review; ask the TA about the solo-project case. Do not invent screenshots, reviews, or dates.
+Moaaz’s CPU, disk, and memory stress evidence is complete for the one-person project. PR #18 contains the Worried-face authorship update and gallery, and is merged. The three bug stories are finalized, and Manus assistance is disclosed in `AI_LOG.md`. The TA approved the solo-project arrangement and said the three-week span is not a problem. Keep all dates, screenshots, and explanations tied to real project records.

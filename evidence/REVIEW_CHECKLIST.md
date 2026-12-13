@@ -24,4 +24,4 @@ These checks are code/CI verification only. They are not a substitute for person
 - [x] **CI:** the latest recorded GitHub Actions run on `main` is green; check it again immediately before submission.
 - [ ] **Run and discuss:** inspect the page in a browser on the supported machine, practise one live code change, and explain lines from all four parts. Docker is optional for this handoff and is not counted as a missing requirement here.
 
-See the README section “Evidence still needed for the course hand-in” and confirm the exact hand-in format against the course brief. Do not mark an item complete from a template alone.
+See `evidence/HANDIN_PLAN.md` for the exact remaining file-by-file actions. Do not mark an item complete from a template alone.

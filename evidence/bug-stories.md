@@ -8,7 +8,7 @@ During an earlier CPU experiment, I saw the guard report `apt-extracttemp`, `man
 
 At first I thought the guard had found a suspicious process. When I investigated, I found that the earlier check used `ps -eo pcpu`. That value is averaged over the lifetime of a process, so short-lived commands could look busy. Some of the commands were also part of the guard's own pipeline.
 
-I kept the known safe commands in `config/allowed-processes.txt`. In the current implementation, the guard also samples `/proc/PID/stat` twice and calculates a CPU delta for tracked PIDs. This makes the check closer to “busy now” instead of trusting a lifetime average. The fixture fallback is only for test environments where `/proc` is unavailable.
+I kept the known safe commands in `config/allowed-processes.txt`. In the current implementation, the guard also samples `/proc/PID/stat` twice and calculates a CPU delta for tracked PIDs. This makes the check closer to “busy now” instead of trusting a lifetime average. The check uses `/proc` delta sampling when its inputs are readable. If the required `/proc` inputs cannot be read, it falls back to the supplied `ps` CPU value; the test fixtures also exercise this fallback.
 
 **Evidence status:** The old screenshot proves the historical symptom, not the final Jathoum page. I should explain the original event and the current fix without presenting the old image as a current screenshot.
 

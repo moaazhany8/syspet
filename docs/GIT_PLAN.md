@@ -1,6 +1,6 @@
 # Git plan (real history only)
 
-This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. At this review, `main` is commit `4cd8251`, with 54 commits across four calendar days. The four required part branches exist. PRs #17, #18, #19, and #20 are merged; PR #16 was closed as a duplicate. The project is a one-person project approved by the TA, and the TA said the three-week span is not a problem for this case.
+This file is a checklist, not proof of Git activity. The current GitHub repository is the source of truth. The live GitHub `main` branch is the source of truth for its current SHA and commit count; this checklist avoids copying a volatile snapshot. The four required part branches exist. PRs #17, #18, #19, and #20 are merged; PR #16 was closed as a duplicate. The project is a one-person project approved by the TA, and the TA said the three-week span is not a problem for this case.
 
 The brief asks for: one repository per team, one branch per part (`senses`, `face`, `brain`, `guard-dog`),
 pull requests reviewed by ANOTHER member, at least 15 meaningful commits over at least 3 weeks.

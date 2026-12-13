@@ -1,8 +1,8 @@
 # Decision log (options / choice / why)
 
-This is a technical review draft based on the current code and the measurements supplied in Moaaz's stress diary. The AI-use disclosure is in `AI_LOG.md`. Before submission, Moaaz must confirm the choices and rewrite the reasons in his own words; this file must not be presented as a team discussion that did not happen.
+This is the final technical decision record based on the current code and Moaaz's stress diary. The AI-use disclosure is in `AI_LOG.md`. It records implementation reasons, not invented meeting minutes. Moaaz will explain the choices in the discussion.
 
-| Component | Options | Our choice | Technical reason to confirm and rewrite personally |
+| Component | Options | Our choice | Technical reason |
 |---|---|---|---|
 | Log format | CSV with header / JSON lines / pipes | CSV with header, epoch first | Awk and the web page can read it by splitting columns, and the brain needs fixed metric columns. |
 | Collector language | Bash + awk / Python core / another language | Bash + awk (POSIX awk for the collector) | Keeps the collector at the course's shell level and runs with the available awk implementations. Python is not a core project requirement; it remains only in optional helper scripts. |
@@ -18,4 +18,4 @@ This is a technical review draft based on the current code and the measurements 
 
 ## Evidence boundary
 
-The table records implementation decisions, not invented meeting minutes. Stress measurements and screenshots belong in `evidence/stress-diary/moaaz/`. The student should add his own short explanation beside each choice before hand-in.
+The table records implementation decisions, not invented meeting minutes. Stress measurements and screenshots belong in `evidence/stress-diary/moaaz/`. Moaaz will explain the choices and connect them to the recorded measurements during the discussion.
